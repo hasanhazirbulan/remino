@@ -1,0 +1,158 @@
+import SwiftUI
+import SwiftData
+
+struct MemoryDetailView: View {
+    let memory: Memory
+    let model: LibraryViewModel
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @State private var isEditing = false
+    @State private var confirmsDeletion = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                if let image = UIImage(data: memory.imageData) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: 540)
+                        .clipShape(.rect(cornerRadius: 18))
+                        .accessibilityLabel("Saved image")
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(memory.title)
+                        .font(.largeTitle.bold())
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("detail.title")
+                    Label {
+                        Text(memory.category.title)
+                    } icon: {
+                        Image(systemName: memory.category.symbol)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    Text(memory.createdAt, format: .dateTime.month(.wide).day().year())
+                        .foregroundStyle(.secondary)
+                }
+                if !memory.notes.isEmpty { section("Description", content: memory.notes) }
+                if !memory.tags.isEmpty {
+                    section("Tags", content: ListFormatter.localizedString(byJoining: memory.tags))
+                }
+                if !memory.extractedText.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        section("Recognized Text", content: memory.extractedText)
+                        Button("Copy Text", systemImage: "document.on.document") {
+                            UIPasteboard.general.setItems(
+                                [["public.utf8-plain-text": memory.extractedText]],
+                                options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(300)]
+                            )
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+                Button("Delete Memory", systemImage: "trash", role: .destructive) {
+                    confirmsDeletion = true
+                }
+                .padding(.top, 8)
+            }
+            .padding(20)
+            .frame(maxWidth: 760)
+            .frame(maxWidth: .infinity)
+        }
+        .background(RecallDesign.background)
+        .navigationTitle("Memory")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button {
+                    model.toggleFavorite(memory, in: context)
+                } label: {
+                    Image(systemName: memory.isFavorite ? "heart.fill" : "heart")
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .accessibilityLabel(memory.isFavorite ? "Remove from Favorites" : "Add to Favorites")
+                .accessibilityIdentifier("detail.favorite")
+                Button("Edit") { isEditing = true }
+                    .accessibilityIdentifier("detail.edit")
+            }
+        }
+        .sheet(isPresented: $isEditing) {
+            MemoryEditor(memory: memory, model: model)
+        }
+        .alert("Delete this memory?", isPresented: $confirmsDeletion) {
+            Button("Delete", role: .destructive) {
+                if model.delete(memory, in: context) { dismiss() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This removes the saved image and its details from Recall.")
+        }
+    }
+
+    private func section(_ heading: LocalizedStringKey, content: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(heading).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(content)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+        }
+    }
+}
+
+private struct MemoryEditor: View {
+    let memory: Memory
+    let model: LibraryViewModel
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft: MemoryDraft
+
+    init(memory: Memory, model: LibraryViewModel) {
+        self.memory = memory
+        self.model = model
+        _draft = State(initialValue: MemoryDraft(memory))
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Details") {
+                    TextField("Title", text: $draft.title)
+                        .accessibilityIdentifier("editor.title")
+                    TextField("Description", text: $draft.notes, axis: .vertical)
+                        .lineLimit(3...8)
+                    Picker("Collection", selection: $draft.category) {
+                        ForEach(MemoryCategory.allCases) { category in
+                            Text(category.title).tag(category)
+                        }
+                    }
+                }
+                Section {
+                    TextField("Tags", text: $draft.tags, axis: .vertical)
+                } footer: {
+                    Text("Separate tags with commas.")
+                }
+            }
+            .navigationTitle("Edit Memory")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        if model.save(draft, to: memory, in: context) { dismiss() }
+                    }
+                    .disabled(draft.cleanTitle.isEmpty)
+                }
+            }
+            .alert("Couldn’t Save Memory", isPresented: Binding(
+                get: { model.errorMessage != nil },
+                set: { if !$0 { model.errorMessage = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(model.errorMessage ?? "")
+            }
+        }
+    }
+}

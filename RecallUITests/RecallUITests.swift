@@ -1,0 +1,72 @@
+import Testing
+import XCUIAutomation
+
+@MainActor
+struct RecallUITests {
+    @Test func completesOnboardingAndOpensAddMenu() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--test-onboarding"]
+        app.launch()
+        defer { app.terminate() }
+        try #require(app.wait(for: .runningForeground, timeout: 10))
+
+        let start = app.buttons["onboarding.continue"]
+        try #require(start.waitForExistence(timeout: 8))
+        start.tap()
+        let add = app.buttons["library.add"]
+        try #require(add.waitForExistence(timeout: 5))
+        add.tap()
+        #expect(app.buttons["Choose Photos"].waitForExistence(timeout: 5))
+        #expect(app.buttons["Take Photo"].exists)
+        #expect(app.buttons["Scan Document"].exists)
+    }
+
+    @Test func searchesRecognizedTextAndEditsResult() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--seed-library"]
+        app.launch()
+
+        let search = app.tabBars.buttons["Search"]
+        try #require(search.waitForExistence(timeout: 8))
+        search.tap()
+        let field = app.searchFields.firstMatch
+        try #require(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("spinach")
+        let result = app.buttons["memory.Corner Café Receipt"].firstMatch
+        try #require(result.waitForExistence(timeout: 8))
+        result.tap()
+
+        let edit = app.buttons["detail.edit"]
+        try #require(edit.waitForExistence(timeout: 5))
+        edit.tap()
+        let title = app.textFields["editor.title"]
+        try #require(title.waitForExistence(timeout: 5))
+        title.tap()
+        title.typeText(" Saturday")
+        app.buttons["Save"].tap()
+        let updated = app.staticTexts["detail.title"]
+        try #require(updated.waitForExistence(timeout: 5))
+        #expect(updated.label.contains("Saturday"))
+    }
+
+    @Test func opensFavoriteAndDeletesIt() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--seed-library"]
+        app.launch()
+        app.tabBars.buttons["Favorites"].tap()
+        let favorite = app.buttons["memory.Lisbon Boarding Pass"].firstMatch
+        try #require(favorite.waitForExistence(timeout: 5))
+        favorite.tap()
+        let heart = app.buttons["detail.favorite"]
+        try #require(heart.waitForExistence(timeout: 5))
+        heart.tap()
+        #expect(heart.label == "Add to Favorites")
+        if !app.buttons["Delete Memory"].isHittable { app.swipeUp() }
+        app.buttons["Delete Memory"].tap()
+        let confirm = app.alerts.buttons["Delete"]
+        try #require(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        #expect(app.staticTexts["No Favorites Yet"].waitForExistence(timeout: 5))
+    }
+}
