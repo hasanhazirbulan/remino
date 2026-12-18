@@ -29,37 +29,47 @@ enum MemoryCategory: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-@Model
-final class Memory {
-    @Attribute(.unique) var id: UUID
-    var title: String
-    var notes: String
-    var tags: [String]
-    var extractedText: String
-    var categoryRaw: String
-    var createdAt: Date
-    var isFavorite: Bool
-    @Attribute(.externalStorage) var imageData: Data
-    @Attribute(.externalStorage) var thumbnailData: Data
+/// The current model. Older shapes live in RecallMigration.swift.
+typealias Memory = RecallSchemaV2.Memory
 
-    var category: MemoryCategory {
-        get { MemoryCategory(rawValue: categoryRaw) ?? .photos }
-        set { categoryRaw = newValue.rawValue }
-    }
+/// Version 2 syncs through CloudKit, which requires a default for every
+/// attribute and forbids unique constraints.
+enum RecallSchemaV2: VersionedSchema {
+    static let versionIdentifier = Schema.Version(2, 0, 0)
+    static var models: [any PersistentModel.Type] { [Memory.self] }
 
-    init(title: String, notes: String = "", tags: [String] = [], extractedText: String = "",
-         category: MemoryCategory, imageData: Data, thumbnailData: Data,
-         createdAt: Date = .now, isFavorite: Bool = false) {
-        self.id = UUID()
-        self.title = title
-        self.notes = notes
-        self.tags = tags
-        self.extractedText = extractedText
-        self.categoryRaw = category.rawValue
-        self.imageData = imageData
-        self.thumbnailData = thumbnailData
-        self.createdAt = createdAt
-        self.isFavorite = isFavorite
+    @Model
+    final class Memory {
+        var id = UUID()
+        var title = ""
+        var notes = ""
+        var tags: [String] = []
+        var extractedText = ""
+        var categoryRaw = MemoryCategory.photos.rawValue
+        var createdAt = Date.now
+        var isFavorite = false
+        @Attribute(.externalStorage) var imageData = Data()
+        @Attribute(.externalStorage) var thumbnailData = Data()
+
+        var category: MemoryCategory {
+            get { MemoryCategory(rawValue: categoryRaw) ?? .photos }
+            set { categoryRaw = newValue.rawValue }
+        }
+
+        init(title: String, notes: String = "", tags: [String] = [], extractedText: String = "",
+             category: MemoryCategory, imageData: Data, thumbnailData: Data,
+             createdAt: Date = .now, isFavorite: Bool = false) {
+            self.id = UUID()
+            self.title = title
+            self.notes = notes
+            self.tags = tags
+            self.extractedText = extractedText
+            self.categoryRaw = category.rawValue
+            self.imageData = imageData
+            self.thumbnailData = thumbnailData
+            self.createdAt = createdAt
+            self.isFavorite = isFavorite
+        }
     }
 }
 

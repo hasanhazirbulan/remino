@@ -64,21 +64,56 @@ struct RecallTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let configuration = ModelConfiguration(
-            "RecallTest", url: directory.appendingPathComponent("Recall.store"), cloudKitDatabase: .none
+            "RecallTest", schema: RecallStore.schema, url: directory.appendingPathComponent("Recall.store"),
+            cloudKitDatabase: .none
         )
         let image = PreviewMemories.makeImage("FIELD NOTES", color: .systemIndigo)
         do {
-            let store = try ModelContainer(for: Memory.self, configurations: configuration)
+            let store = try RecallStore.open(configuration)
             store.mainContext.insert(Memory(title: "Field Notes", tags: ["garden"], extractedText: "FIELD NOTES",
                                             category: .notes, imageData: image, thumbnailData: image))
             try store.mainContext.save()
         }
-        let reopened = try ModelContainer(for: Memory.self, configurations: configuration)
+        let reopened = try RecallStore.open(configuration)
         let memory = try #require(reopened.mainContext.fetch(FetchDescriptor<Memory>()).first)
         #expect(memory.title == "Field Notes")
         #expect(memory.tags == ["garden"])
         #expect(memory.extractedText == "FIELD NOTES")
         #expect(memory.imageData == image)
+    }
+
+    @Test @MainActor func migratesVersionOneStoreWithoutLosingData() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("Recall.store")
+        let image = Data([1, 2, 3])
+
+        do {
+            let v1 = Schema(versionedSchema: RecallSchemaV1.self)
+            let store = try ModelContainer(for: v1, configurations: ModelConfiguration(
+                "Recall", schema: v1, url: url, cloudKitDatabase: .none))
+            store.mainContext.insert(RecallSchemaV1.Memory(title: "Old Receipt", categoryRaw: "receipts",
+                                                           imageData: image))
+            try store.mainContext.save()
+        }
+
+        let migrated = try RecallStore.open(ModelConfiguration(
+            "Recall", schema: RecallStore.schema, url: url, cloudKitDatabase: .none))
+        let memory = try #require(migrated.mainContext.fetch(FetchDescriptor<Memory>()).first)
+        #expect(memory.title == "Old Receipt")
+        #expect(memory.category == .receipts)
+        #expect(memory.imageData == image)
+    }
+
+    /// CloudKit rejects unique constraints and attributes without defaults when the store loads.
+    @Test @MainActor func modelIsCloudKitCompatible() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        _ = try RecallStore.open(ModelConfiguration(
+            "Recall", schema: RecallStore.schema, url: directory.appendingPathComponent("Recall.store"),
+            cloudKitDatabase: .private("iCloud.com.hasanovic.recall")))
     }
 
     @Test @MainActor func visionRecognizesPrintedText() async throws {

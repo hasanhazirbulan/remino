@@ -48,10 +48,3 @@ struct RecallApp: App {
         }
     }
 }
-
-enum RecallStore {
-    static func make(inMemory: Bool = false) throws -> ModelContainer {
-        let configuration = ModelConfiguration("Recall", isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
-        return try ModelContainer(for: Memory.self, configurations: configuration)
-    }
-}

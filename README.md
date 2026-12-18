@@ -44,7 +44,7 @@ flowchart LR
     F --> A
 ```
 
-`LibraryViewModel` coordinates imports and saves, edits, favorites, and deletions. `VisionImageAnalyzer` normalizes orientation, creates a JPEG up to 3,200 pixels on its longest edge and a thumbnail, and extracts text and image labels. `RecallStore` configures SwiftData, and the `Memory` model uses external storage for image data.
+`LibraryViewModel` coordinates imports and saves, edits, favorites, and deletions. `VisionImageAnalyzer` normalizes orientation, creates a JPEG up to 3,200 pixels on its longest edge and a thumbnail, and extracts text and image labels. `RecallStore` configures SwiftData, and the `Memory` model uses external storage for image data. Each shipped model shape is frozen as a `VersionedSchema` in `RecallMigration.swift`, and `RecallMigrationPlan` upgrades older stores. Change the model only by adding a new schema version and migration stage.
 
 ```mermaid
 flowchart TD
@@ -60,7 +60,7 @@ flowchart TD
 
 ## Privacy
 
-Recall stores its library in the app sandbox and disables SwiftData’s CloudKit integration. Image analysis and search run on-device. The app has no account, analytics, or application backend. The system Photos picker may fetch a selected iCloud Photos asset, and standard iOS device backup settings apply.
+Recall stores its library in the app sandbox. When the device is signed in to iCloud, SwiftData syncs the library through the user’s private CloudKit database; otherwise it stays local. Image analysis and search run on-device. The app has no account system, analytics, or application backend. The system Photos picker may fetch a selected iCloud Photos asset, and standard iOS device backup settings apply.
 
 ## Run locally
 
@@ -70,7 +70,7 @@ Recall stores its library in the app sandbox and disables SwiftData’s CloudKit
 
 To open the demo library, add `--seed-library` under **Product → Scheme → Edit Scheme → Run → Arguments** in a Debug build. The samples are loaded into an in-memory store.
 
-Choose **Product → Test** to run the Swift Testing and UI automation suites. They cover classification, OCR, ranking, persistence, import failures, onboarding, search, editing, favorites, and deletion.
+Choose **Product → Test** to run the Swift Testing and UI automation suites. They cover classification, OCR, ranking, persistence, schema migration, CloudKit model compatibility, import failures, onboarding, search, editing, favorites, and deletion.
 
 ## Source layout
 

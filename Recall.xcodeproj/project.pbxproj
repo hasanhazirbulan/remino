@@ -21,6 +21,7 @@
 		8EE950D12C353F1800976008 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE950D02C353F1800976008 /* ContentView.swift */; };
 		8EE950D32C353F1900976008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EE950D22C353F1900976008 /* Assets.xcassets */; };
 		8EE950D62C353F1900976008 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EE950D52C353F1900976008 /* Preview Assets.xcassets */; };
+		8E616FD230D4200000E1C963 /* RecallMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E616FD130D4200000E1C963 /* RecallMigration.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,6 +52,8 @@
 		8EE950D02C353F1800976008 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		8EE950D22C353F1900976008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8EE950D52C353F1900976008 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		8E616FD130D4200000E1C963 /* RecallMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallMigration.swift; sourceTree = "<group>"; };
+		8E616FD330D4200000E1C963 /* Recall.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Recall.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -111,6 +114,7 @@
 				8EE950D22C353F1900976008 /* Assets.xcassets */,
 				8EE950D42C353F1900976008 /* Preview Content */,
 				8E616F9D30D4121F00E1C963 /* Memory.swift */,
+				8E616FD130D4200000E1C963 /* RecallMigration.swift */,
 				8E616F9F30D4122000E1C963 /* MemoryIntelligence.swift */,
 				8E616FA130D4122000E1C963 /* MemorySearch.swift */,
 				8E616FA330D4125900E1C963 /* LibraryViewModel.swift */,
@@ -120,6 +124,7 @@
 				8E616FAB30D412CB00E1C963 /* MemoryDetailView.swift */,
 				8E616FAD30D412CC00E1C963 /* PreviewMemories.swift */,
 				8E616FC930D4143000E1C963 /* PrivacyInfo.xcprivacy */,
+				8E616FD330D4200000E1C963 /* Recall.entitlements */,
 			);
 			path = Recall;
 			sourceTree = "<group>";
@@ -287,6 +292,7 @@
 			files = (
 				8E616FA830D4125900E1C963 /* RecallDesign.swift in Sources */,
 				8E616F9E30D4121F00E1C963 /* Memory.swift in Sources */,
+				8E616FD230D4200000E1C963 /* RecallMigration.swift in Sources */,
 				8E616FA630D4125900E1C963 /* CaptureView.swift in Sources */,
 				8E616FAE30D412CC00E1C963 /* PreviewMemories.swift in Sources */,
 				8E616FAA30D4129B00E1C963 /* LibraryViews.swift in Sources */,
@@ -529,6 +535,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Recall/Recall.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Recall/Preview Content\"";
@@ -536,6 +543,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Recall;
+				INFOPLIST_KEY_UIBackgroundModes = "remote-notification";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Recall uses the camera to capture photos and scan documents for your memory library.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -561,6 +569,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Recall/Recall.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Recall/Preview Content\"";
@@ -568,6 +577,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Recall;
+				INFOPLIST_KEY_UIBackgroundModes = "remote-notification";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Recall uses the camera to capture photos and scan documents for your memory library.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
