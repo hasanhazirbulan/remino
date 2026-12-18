@@ -5,9 +5,11 @@ import XCUIAutomation
 @MainActor
 @Suite(.serialized)
 struct RecallUITests {
+    private let english = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+
     @Test func completesOnboardingAndOpensAddMenu() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--test-onboarding"]
+        app.launchArguments = ["--test-onboarding"] + english
         app.launch()
         defer { app.terminate() }
         try #require(app.wait(for: .runningForeground, timeout: 10))
@@ -23,9 +25,26 @@ struct RecallUITests {
         #expect(app.buttons["Scan Document"].exists)
     }
 
+    @Test func showsTurkishInterface() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--seed-library", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        app.launch()
+        defer { app.terminate() }
+        let library = app.tabBars.buttons["Kütüphane"]
+        try #require(library.waitForExistence(timeout: 8))
+        #expect(app.staticTexts["Akıllı Koleksiyonlar"].exists)
+        app.tabBars.buttons["Ara"].tap()
+        let field = app.searchFields.firstMatch
+        try #require(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("kahve")
+        // The sample receipt is tagged "coffee"; the Turkish query reaches it through synonyms.
+        #expect(app.buttons["memory.Corner Café Receipt"].firstMatch.waitForExistence(timeout: 8))
+    }
+
     @Test func searchesRecognizedTextAndEditsResult() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--seed-library"]
+        app.launchArguments = ["--seed-library"] + english
         app.launch()
         defer { app.terminate() }
 
@@ -55,7 +74,7 @@ struct RecallUITests {
 
     @Test func opensFavoriteAndDeletesIt() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--seed-library"]
+        app.launchArguments = ["--seed-library"] + english
         app.launch()
         defer { app.terminate() }
         let favoritesTab = app.tabBars.buttons["Favorites"]

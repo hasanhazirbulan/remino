@@ -1,0 +1,806 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Add First Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk Kaydı Ekle"
+          }
+        }
+      }
+    },
+    "Add Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt Ekle"
+          }
+        }
+      }
+    },
+    "Add a Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt Ekle"
+          }
+        }
+      }
+    },
+    "Add a photo or scan to start your library.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphanenizi oluşturmak için bir fotoğraf ekleyin veya belge tarayın."
+          }
+        }
+      }
+    },
+    "Add a receipt, a note, or a moment worth keeping.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir fiş, bir not ya da saklamaya değer bir an ekleyin."
+          }
+        }
+      }
+    },
+    "Add to Favorites": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorilere Ekle"
+          }
+        }
+      }
+    },
+    "All Memories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Kayıtlar"
+          }
+        }
+      }
+    },
+    "Allow camera access in Settings to take photos or scan documents.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf çekmek veya belge taramak için Ayarlar’dan kamera erişimine izin verin."
+          }
+        }
+      }
+    },
+    "Camera Access": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera Erişimi"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Capture a photo or scan a document. Remino makes the words inside searchable.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf çekin veya belge tarayın. Remino içindeki yazıları aranabilir hâle getirir."
+          }
+        }
+      }
+    },
+    "Capture anything": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şeyi saklayın"
+          }
+        }
+      }
+    },
+    "Choose Photos": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf Seç"
+          }
+        }
+      }
+    },
+    "Collection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koleksiyon"
+          }
+        }
+      }
+    },
+    "Copy Text": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni Kopyala"
+          }
+        }
+      }
+    },
+    "Couldn’t Save Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikler Kaydedilemedi"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
+        }
+      }
+    },
+    "Delete Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı Sil"
+          }
+        }
+      }
+    },
+    "Delete this memory?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kayıt silinsin mi?"
+          }
+        }
+      }
+    },
+    "Description": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıklama"
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
+          }
+        }
+      }
+    },
+    "Documents": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgeler"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
+        }
+      }
+    },
+    "Edit Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı Düzenle"
+          }
+        }
+      }
+    },
+    "Favorite": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favori"
+          }
+        }
+      }
+    },
+    "Favorites": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoriler"
+          }
+        }
+      }
+    },
+    "Find the words inside": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçindeki yazıları bulun"
+          }
+        }
+      }
+    },
+    "Food": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yemek"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başla"
+          }
+        }
+      }
+    },
+    "Library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphane"
+          }
+        }
+      }
+    },
+    "Library Unavailable": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphane Açılamadı"
+          }
+        }
+      }
+    },
+    "Looking for related memories…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlgili kayıtlar aranıyor…"
+          }
+        }
+      }
+    },
+    "Memories in this collection will appear here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu koleksiyondaki kayıtlar burada görünecek."
+          }
+        }
+      }
+    },
+    "Memories: %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt sayısı: %lld"
+          }
+        }
+      }
+    },
+    "Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
+          }
+        }
+      }
+    },
+    "No Favorites Yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz Favori Yok"
+          }
+        }
+      }
+    },
+    "No Matching Memories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleşen Kayıt Yok"
+          }
+        }
+      }
+    },
+    "No Memories Yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz Kayıt Yok"
+          }
+        }
+      }
+    },
+    "Notes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlar"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarları Aç"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflar"
+          }
+        }
+      }
+    },
+    "Private by design": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik odaklı"
+          }
+        }
+      }
+    },
+    "Receipts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fişler"
+          }
+        }
+      }
+    },
+    "Recent Memories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Kayıtlar"
+          }
+        }
+      }
+    },
+    "Recognized Text": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanınan Metin"
+          }
+        }
+      }
+    },
+    "Remember what you see": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gördüklerinizi hatırlayın"
+          }
+        }
+      }
+    },
+    "Remino": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino"
+          }
+        }
+      }
+    },
+    "Remino couldn’t open the local library. Check your device storage and reopen Remino.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino yerel kütüphaneyi açamadı. Cihazınızın depolama alanını kontrol edip Remino’yu yeniden açın."
+          }
+        }
+      }
+    },
+    "Remino couldn’t save this change. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino bu değişikliği kaydedemedi. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Remino reads your images on this device. Your library syncs only through your own iCloud.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino görsellerinizi bu cihazda okur. Kütüphaneniz yalnızca kendi iCloud hesabınız üzerinden eşzamanlanır."
+          }
+        }
+      }
+    },
+    "Remove from Favorites": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorilerden Çıkar"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Save the details you want to find again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden bulmak istediğiniz ayrıntıları saklayın."
+          }
+        }
+      }
+    },
+    "Saved image": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen görsel"
+          }
+        }
+      }
+    },
+    "Saving memories…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydediliyor…"
+          }
+        }
+      }
+    },
+    "Scan Document": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge Tara"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
+          }
+        }
+      }
+    },
+    "Search Your Memories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarınızda Arayın"
+          }
+        }
+      }
+    },
+    "Search a receipt, a handwritten note, or a travel plan.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir fişte, el yazısı bir notta veya seyahat planında arama yapın."
+          }
+        }
+      }
+    },
+    "Search memories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarda ara"
+          }
+        }
+      }
+    },
+    "See All": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü Gör"
+          }
+        }
+      }
+    },
+    "Separate tags with commas.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketleri virgülle ayırın."
+          }
+        }
+      }
+    },
+    "Smart Collections": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akıllı Koleksiyonlar"
+          }
+        }
+      }
+    },
+    "Some images couldn’t be saved (%lld). You can try importing them again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı görseller kaydedilemedi (%lld). Yeniden içe aktarmayı deneyebilirsiniz."
+          }
+        }
+      }
+    },
+    "Start Your Library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphanenizi Oluşturun"
+          }
+        }
+      }
+    },
+    "Tags": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketler"
+          }
+        }
+      }
+    },
+    "Take Photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf Çek"
+          }
+        }
+      }
+    },
+    "Take a photo, scan a page, or import from Photos.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf çekin, sayfa tarayın veya Fotoğraflar’dan içe aktarın."
+          }
+        }
+      }
+    },
+    "Tap the heart on any memory to keep it here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada tutmak için bir kayıttaki kalbe dokunun."
+          }
+        }
+      }
+    },
+    "The camera couldn’t finish capturing. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera çekimi tamamlayamadı. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "This device can’t use this capture mode. You can still choose photos from your library.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihaz bu çekim modunu desteklemiyor. Yine de Fotoğraflar’dan fotoğraf seçebilirsiniz."
+          }
+        }
+      }
+    },
+    "This image couldn’t be read. Try another photo.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu görsel okunamadı. Başka bir fotoğraf deneyin."
+          }
+        }
+      }
+    },
+    "This removes the saved image and its details from Remino.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem kaydedilen görseli ve ayrıntılarını Remino’dan kaldırır."
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlık"
+          }
+        }
+      }
+    },
+    "Travel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seyahat"
+          }
+        }
+      }
+    },
+    "Try a different word or a shorter phrase.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farklı bir kelime veya daha kısa bir ifade deneyin."
+          }
+        }
+      }
+    },
+    "Try a title, a tag, or a phrase from an image.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir başlık, etiket ya da görseldeki bir ifadeyi deneyin."
+          }
+        }
+      }
+    },
+    "Untitled Memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız Kayıt"
+          }
+        }
+      }
+    },
+    "Your visual memory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görsel hafızanız"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

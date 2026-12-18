@@ -22,6 +22,8 @@
 		8EE950D32C353F1900976008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EE950D22C353F1900976008 /* Assets.xcassets */; };
 		8EE950D62C353F1900976008 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EE950D52C353F1900976008 /* Preview Assets.xcassets */; };
 		8E616FD230D4200000E1C963 /* RecallMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E616FD130D4200000E1C963 /* RecallMigration.swift */; };
+		8E616FD530D4300000E1C963 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8E616FD430D4300000E1C963 /* Localizable.xcstrings */; };
+		8E616FD730D4300000E1C963 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8E616FD630D4300000E1C963 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,6 +56,8 @@
 		8EE950D52C353F1900976008 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		8E616FD130D4200000E1C963 /* RecallMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallMigration.swift; sourceTree = "<group>"; };
 		8E616FD330D4200000E1C963 /* Recall.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Recall.entitlements; sourceTree = "<group>"; };
+		8E616FD430D4300000E1C963 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		8E616FD630D4300000E1C963 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -124,6 +128,8 @@
 				8E616FAB30D412CB00E1C963 /* MemoryDetailView.swift */,
 				8E616FAD30D412CC00E1C963 /* PreviewMemories.swift */,
 				8E616FC930D4143000E1C963 /* PrivacyInfo.xcprivacy */,
+				8E616FD430D4300000E1C963 /* Localizable.xcstrings */,
+				8E616FD630D4300000E1C963 /* InfoPlist.xcstrings */,
 				8E616FD330D4200000E1C963 /* Recall.entitlements */,
 			);
 			path = Recall;
@@ -231,6 +237,7 @@
 			knownRegions = (
 				en,
 				Base,
+				tr,
 			);
 			mainGroup = 8EE950C22C353F1800976008;
 			productRefGroup = 8EE950CC2C353F1800976008 /* Products */;
@@ -264,6 +271,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				8E616FCA30D4143000E1C963 /* PrivacyInfo.xcprivacy in Resources */,
+				8E616FD530D4300000E1C963 /* Localizable.xcstrings in Resources */,
+				8E616FD730D4300000E1C963 /* InfoPlist.xcstrings in Resources */,
 				8EE950D62C353F1900976008 /* Preview Assets.xcassets in Resources */,
 				8EE950D32C353F1900976008 /* Assets.xcassets in Resources */,
 			);

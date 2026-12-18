@@ -11,7 +11,14 @@ struct RecallTests {
         ("Lemon pasta recipe", .food),
         ("Meeting NOTES", .notes),
         ("Rental agreement", .documents),
-        ("Mountain sunrise", .photos)
+        ("Mountain sunrise", .photos),
+        ("ARA TOPLAM 120,50 TL\nKDV %20", .receipts),
+        ("Elektrik faturası", .receipts),
+        ("Biniş kartı · Kapı 12", .travel),
+        ("Mercimek çorbası tarifi", .food),
+        ("Yapılacaklar listesi", .notes),
+        ("Kira sözleşmesi", .documents),
+        ("Trendyol kampanya afişi", .photos)
     ])
     func categorizesText(text: String, category: MemoryCategory) {
         #expect(MemoryClassifier.category(text: text, labels: []) == category)
@@ -27,6 +34,33 @@ struct RecallTests {
         }
         #expect(MemorySearch.score(entry, query: "subway") == 0)
         #expect(MemorySearch.score(entry, query: "brunch", alternatives: ["breakfast"]) > 0)
+    }
+
+    @Test func searchesTurkishTextWithSuffixesAndDotlessI() {
+        let memory = Memory(title: "Kahvaltı", notes: "Cumartesi pazarı", tags: ["market"],
+                            extractedText: "FATURA\nKAHVALTI TABAĞI 240,00\nTOPLAM 240,00", category: .receipts,
+                            imageData: Data(), thumbnailData: Data())
+        let entry = MemorySearch.Entry(memory)
+        for query in ["kahvaltı", "KAHVALTI", "faturalarım", "pazar", "bana cumartesi kahvaltısını göster",
+                      "receipt", "fiş"] {
+            #expect(MemorySearch.score(entry, query: query) > 100, "\(query)")
+        }
+        #expect(MemorySearch.score(entry, query: "uçak") == 0)
+    }
+
+    @Test func suffixStrippingDoesNotWidenDirectMatches() {
+        let passport = Memory(title: "Passport scan", category: .travel, imageData: Data(), thumbnailData: Data())
+        #expect(MemorySearch.score(.init(passport), query: "pasta") == 0)
+        #expect(MemorySearch.stems("faturalarim").contains("fatura"))
+    }
+
+    @Test func bundlesTurkishTranslations() throws {
+        let path = try #require(Bundle(for: RecallBundleToken.self).path(forResource: "tr", ofType: "lproj"))
+        let turkish = try #require(Bundle(path: path))
+        #expect(turkish.localizedString(forKey: "Library", value: nil, table: nil) == "Kütüphane")
+        #expect(turkish.localizedString(forKey: "Memories: %lld", value: nil, table: nil) == "Kayıt sayısı: %lld")
+        #expect(turkish.localizedString(forKey: "NSCameraUsageDescription", value: nil, table: "InfoPlist")
+                .hasPrefix("Remino, kütüphanenize"))
     }
 
     @Test @MainActor func importsDespiteBadImageThenEditsFavoritesAndDeletes() async throws {
@@ -116,6 +150,13 @@ struct RecallTests {
             cloudKitDatabase: .private("iCloud.com.hasanovic.recall")))
     }
 
+    @Test @MainActor func visionRecognizesTurkishReceipt() async throws {
+        let data = PreviewMemories.makeImage("KAHVE DÜKKANI\nFATURA NO 4821\nARA TOPLAM 185,00", color: .systemTeal)
+        let analyzed = try await VisionImageAnalyzer().analyze(data)
+        #expect(MemorySearch.tokens(analyzed.text).contains("fatura"))
+        #expect(MemoryClassifier.category(text: analyzed.text, labels: analyzed.labels) == .receipts)
+    }
+
     @Test @MainActor func visionRecognizesPrintedText() async throws {
         let data = PreviewMemories.makeImage("CORNER CAFE\nSUBTOTAL 13.50", color: .systemTeal)
         let analyzed = try await VisionImageAnalyzer().analyze(data)
@@ -124,6 +165,9 @@ struct RecallTests {
         #expect(MemoryClassifier.category(text: analyzed.text, labels: analyzed.labels) == .receipts)
     }
 }
+
+/// Any class from the app module, to find the app bundle from the test bundle.
+private typealias RecallBundleToken = Memory
 
 private struct FakeAnalyzer: ImageAnalyzing {
     func analyze(_ data: Data) async throws -> AnalyzedImage {

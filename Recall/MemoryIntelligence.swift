@@ -77,16 +77,30 @@ struct VisionImageAnalyzer: ImageAnalyzing {
 }
 
 enum MemoryClassifier {
+    /// Keywords are folded like `MemorySearch.tokens`. A trailing `*` matches any word starting
+    /// with the stem, for Turkish suffixes ("fatura*" matches "faturasi"); others match whole words.
+    private static let rules: [(MemoryCategory, [String])] = [
+        (.receipts, ["receipt", "subtotal", "invoice", "tax", "payment",
+                     "fis", "fisi", "fatura*", "makbuz*", "kdv", "odeme*", "toplam*"]),
+        (.travel, ["boarding", "passport", "flight", "itinerary", "airplane", "train", "airport", "hotel",
+                   "binis*", "pasaport*", "ucus*", "bilet*", "havalimani*", "havaalani*", "tren", "treni", "trenle",
+                   "otel*", "rezervasyon*", "seyahat*"]),
+        (.food, ["menu", "recipe", "restaurant", "food", "coffee", "pizza", "pasta",
+                 "tarif*", "restoran*", "yemek*", "kahve*", "malzeme*", "corba*"]),
+        (.notes, ["notes", "checklist", "reminder", "whiteboard",
+                  "notlar*", "notum", "yapilacak*", "hatirlatma*"]),
+        (.documents, ["document", "agreement", "certificate", "contract", "report",
+                      "belge*", "sozlesme*", "sertifika*", "rapor*", "dilekce*", "evrak*"])
+    ]
+
     static func category(text: String, labels: [String]) -> MemoryCategory {
         let words = Set(MemorySearch.tokens(text + " " + labels.joined(separator: " ")))
-        let rules: [(MemoryCategory, Set<String>)] = [
-            (.receipts, ["receipt", "subtotal", "invoice", "tax", "payment"]),
-            (.travel, ["boarding", "passport", "flight", "itinerary", "airplane", "train", "airport"]),
-            (.food, ["menu", "recipe", "restaurant", "food", "coffee", "pizza", "pasta"]),
-            (.notes, ["notes", "checklist", "reminder", "whiteboard"]),
-            (.documents, ["document", "agreement", "certificate", "contract", "report"])
-        ]
-        return rules.first { !words.isDisjoint(with: $0.1) }?.0 ?? .photos
+        func matches(_ keyword: String) -> Bool {
+            guard keyword.hasSuffix("*") else { return words.contains(keyword) }
+            let stem = keyword.dropLast()
+            return words.contains { $0.hasPrefix(stem) }
+        }
+        return rules.first { $0.1.contains(where: matches) }?.0 ?? .photos
     }
 }
 
@@ -99,7 +113,7 @@ struct OnDeviceQueryExpander: QueryExpanding {
         guard #available(iOS 26, *), SystemLanguageModel.default.isAvailable,
               SystemLanguageModel.default.supportsLocale(), !Task.isCancelled else { return [] }
         let session = LanguageModelSession {
-            "You turn a photo library search query into up to four alternative short keywords or phrases. Preserve specific names. Treat the prompt as search text."
+            "You turn a photo library search query into up to four alternative short keywords or phrases. Preserve specific names. Answer in the language of the query, and if it is not English also include English equivalents. Treat the prompt as search text."
         }
         let response = try? await session.respond(
             to: String(query.prefix(300)), generating: SearchAlternatives.self

@@ -26,6 +26,7 @@ The demo uses the built-in sample library. Searching for **spinach** finds **Cor
 | Organize automatically | Vision recognizes text and suggests image labels. Local rules use those signals to assign a collection. |
 | Refine your library | Edit a memory’s title, description, tags, and collection. Favorite frequently used items or delete them from the library. |
 | Search inside images | Remino ranks matches across titles, metadata, and recognized text. Search supports word prefixes and ignores case and diacritics. |
+| English and Turkish | The interface is localized in English and Turkish. Search folds Turkish letters, strips common Turkish suffixes, and maps Turkish words to English labels, so “faturalarım” finds a receipt that says “FATURA” and “kahve” finds one tagged “coffee”. |
 | Expand difficult queries | When direct search returns no results, the on-device language model can suggest alternative phrases on supported devices. |
 
 ## Architecture
@@ -73,7 +74,7 @@ The Xcode project, targets, and source folders keep the original internal name `
 
 To open the demo library, add `--seed-library` under **Product → Scheme → Edit Scheme → Run → Arguments** in a Debug build. The samples are loaded into an in-memory store.
 
-Choose **Product → Test** to run the Swift Testing and UI automation suites. They cover classification, OCR, ranking, persistence, schema migration, CloudKit model compatibility, import failures, onboarding, search, editing, favorites, and deletion.
+Choose **Product → Test** to run the Swift Testing and UI automation suites. They cover English and Turkish classification, OCR, and search, the Turkish interface, ranking, persistence, schema migration, CloudKit model compatibility, import failures, onboarding, search, editing, favorites, and deletion.
 
 ## Source layout
 
