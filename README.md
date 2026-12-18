@@ -84,3 +84,7 @@ Choose **Product → Test** to run the Swift Testing and UI automation suites. T
 | [Recall](Recall/) | App entry point, SwiftUI views, persistence, image analysis, and search |
 | [RecallTests](RecallTests/) | Unit tests for analysis, search, and library operations |
 | [RecallUITests](RecallUITests/) | End-to-end UI flows with isolated sample data |
+
+## License
+
+Copyright © 2024–2026 Hasan Hazırbulan. All rights reserved. The source is public to read; see [LICENSE](LICENSE) before reusing any part of it.
