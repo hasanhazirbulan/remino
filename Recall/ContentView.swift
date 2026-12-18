@@ -37,7 +37,7 @@ struct ContentView: View {
             }
         }
         .sensoryFeedback(.success, trigger: model.feedback)
-        .alert("Recall", isPresented: Binding(
+        .alert("Remino", isPresented: Binding(
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }
         )) {
@@ -51,7 +51,7 @@ struct ContentView: View {
         TabView {
             NavigationStack {
                 DashboardView(memories: memories, onAdd: { showCaptureOptions = true })
-                    .navigationTitle("Recall")
+                    .navigationTitle("Remino")
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {
                             Button("Add Memory", systemImage: "plus") { showCaptureOptions = true }

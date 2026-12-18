@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="docs/media/icon.png" width="112" alt="Recall app icon">
+  <img src="docs/media/icon.png" width="112" alt="Remino app icon">
 </p>
 
-<h1 align="center">Recall</h1>
+<h1 align="center">Remino</h1>
 
 <p align="center"><strong>A searchable visual memory for iPhone and iPad.</strong></p>
 
-Recall gives receipts, notes, travel plans, and documents a home outside the camera roll. Save an image today and find it later by the words printed on it, even if you forgot what you named it.
+Remino gives receipts, notes, travel plans, and documents a home outside the camera roll. Save an image today and find it later by the words printed on it, even if you forgot what you named it.
 
 ## Demo
 
 <p align="center">
-  <img src="docs/media/demo.gif" width="760" alt="Recall demo showing the sample library, a search for spinach, and the matching café receipt">
+  <img src="docs/media/demo.gif" width="760" alt="Remino demo showing the sample library, a search for spinach, and the matching café receipt">
 </p>
 
 The demo uses the built-in sample library. Searching for **spinach** finds **Corner Café Receipt** through its recognized text.
@@ -25,7 +25,7 @@ The demo uses the built-in sample library. Searching for **spinach** finds **Cor
 | Capture and import | Choose up to ten images from Photos, take a photo, or scan a multipage document. Each scanned page becomes a memory. |
 | Organize automatically | Vision recognizes text and suggests image labels. Local rules use those signals to assign a collection. |
 | Refine your library | Edit a memory’s title, description, tags, and collection. Favorite frequently used items or delete them from the library. |
-| Search inside images | Recall ranks matches across titles, metadata, and recognized text. Search supports word prefixes and ignores case and diacritics. |
+| Search inside images | Remino ranks matches across titles, metadata, and recognized text. Search supports word prefixes and ignores case and diacritics. |
 | Expand difficult queries | When direct search returns no results, the on-device language model can suggest alternative phrases on supported devices. |
 
 ## Architecture
@@ -60,9 +60,12 @@ flowchart TD
 
 ## Privacy
 
-Recall stores its library in the app sandbox. When the device is signed in to iCloud, SwiftData syncs the library through the user’s private CloudKit database; otherwise it stays local. Image analysis and search run on-device. The app has no account system, analytics, or application backend. The system Photos picker may fetch a selected iCloud Photos asset, and standard iOS device backup settings apply.
+Remino stores its library in the app sandbox. When the device is signed in to iCloud, SwiftData syncs the library through the user’s private CloudKit database; otherwise it stays local. Image analysis and search run on-device. The app has no account system, analytics, or application backend. The system Photos picker may fetch a selected iCloud Photos asset, and standard iOS device backup settings apply.
 
 ## Run locally
+
+The Xcode project, targets, and source folders keep the original internal name `Recall`; only user-facing text uses Remino.
+
 
 1. Open `Recall.xcodeproj` in Xcode with an iOS 26 or newer SDK. The app deployment target is iOS 17.5.
 2. Select the shared **Recall** scheme and an iPhone or iPad destination, then choose **Product → Run**.

@@ -42,7 +42,7 @@ struct RecallApp: App {
             } else {
                 ContentUnavailableView(
                     "Library Unavailable", systemImage: "externaldrive.badge.exclamationmark",
-                    description: Text("Recall couldn’t open the local library. Check your device storage and reopen Recall.")
+                    description: Text("Remino couldn’t open the local library. Check your device storage and reopen Remino.")
                 )
             }
         }

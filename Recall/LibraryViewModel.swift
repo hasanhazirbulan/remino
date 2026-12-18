@@ -78,7 +78,7 @@ final class LibraryViewModel {
         } catch {
             context.rollback()
             if reportsError {
-                errorMessage = String(localized: "Recall couldn’t save this change. Try again.")
+                errorMessage = String(localized: "Remino couldn’t save this change. Try again.")
             }
             return false
         }

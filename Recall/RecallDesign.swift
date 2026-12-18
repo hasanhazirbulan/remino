@@ -42,7 +42,7 @@ struct RecallHero: View {
             if onboarding {
                 Text("Save the details you want to find again.")
             } else {
-                Text("Capture a photo or scan a document. Recall makes the words inside searchable.")
+                Text("Capture a photo or scan a document. Remino makes the words inside searchable.")
             }
         }
         .foregroundStyle(.white)
@@ -62,7 +62,7 @@ struct OnboardingView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
-                Text("Recall")
+                Text("Remino")
                     .font(.headline)
                     .foregroundStyle(RecallDesign.accent)
                 RecallHero(onboarding: true)
@@ -70,7 +70,7 @@ struct OnboardingView: View {
                         icon: "camera")
                 feature("Find the words inside", detail: "Search a receipt, a handwritten note, or a travel plan.",
                         icon: "text.magnifyingglass")
-                feature("Private by design", detail: "Recall stores and processes your library on this device.",
+                feature("Private by design", detail: "Remino reads your images on this device. Your library syncs only through your own iCloud.",
                         icon: "lock.shield")
                 Button(action: onContinue) {
                     Text("Get Started")

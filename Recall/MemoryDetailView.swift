@@ -85,7 +85,7 @@ struct MemoryDetailView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This removes the saved image and its details from Recall.")
+            Text("This removes the saved image and its details from Remino.")
         }
     }
 
