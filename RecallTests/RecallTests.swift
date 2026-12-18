@@ -122,6 +122,14 @@ struct RecallTests {
         #expect(await MemoryFiles.imageData(for: UUID(), in: store) == nil)
     }
 
+    @Test func linksToPagesInTheInterfaceLanguage() {
+        #expect(AppLinks.privacyPolicy(language: "en").absoluteString == "https://hasanhazirbulan.github.io/remino/privacy/")
+        #expect(AppLinks.privacyPolicy(language: "tr").absoluteString == "https://hasanhazirbulan.github.io/remino/tr/gizlilik/")
+        #expect(AppLinks.support(language: "en").absoluteString == "https://hasanhazirbulan.github.io/remino/support/")
+        #expect(AppLinks.support(language: "tr").absoluteString == "https://hasanhazirbulan.github.io/remino/tr/destek/")
+        #expect(AppLinks.support(language: "de") == AppLinks.support(language: "en"))
+    }
+
     @Test func bundlesTurkishTranslations() throws {
         let path = try #require(Bundle(for: RecallBundleToken.self).path(forResource: "tr", ofType: "lproj"))
         let turkish = try #require(Bundle(path: path))

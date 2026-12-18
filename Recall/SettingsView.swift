@@ -1,10 +1,23 @@
 import SwiftData
 import SwiftUI
 
-/// Public pages for the App Store listing. Rows for links that are nil stay hidden.
+/// Public pages, served by GitHub Pages from the repository's docs folder, in the app's language.
 enum AppLinks {
-    static let privacyPolicy: URL? = nil
-    static let support: URL? = nil
+    private static let site = "https://hasanhazirbulan.github.io/remino/"
+
+    static var privacyPolicy: URL? { privacyPolicy(language: interfaceLanguage) }
+    static var support: URL? { support(language: interfaceLanguage) }
+
+    static func privacyPolicy(language: String) -> URL {
+        URL(string: site + (language == "tr" ? "tr/gizlilik/" : "privacy/"))!
+    }
+
+    static func support(language: String) -> URL {
+        URL(string: site + (language == "tr" ? "tr/destek/" : "support/"))!
+    }
+
+    /// The language the interface is shown in, so the page matches the screen that links to it.
+    private static var interfaceLanguage: String { Bundle.main.preferredLocalizations.first ?? "en" }
 }
 
 struct SettingsView: View {

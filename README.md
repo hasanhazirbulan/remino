@@ -62,6 +62,9 @@ flowchart TD
 
 ## Privacy
 
+The published [Privacy Policy](https://hasanhazirbulan.github.io/remino/privacy/) ([Türkçe](https://hasanhazirbulan.github.io/remino/tr/gizlilik/)) and [Support](https://hasanhazirbulan.github.io/remino/support/) ([Türkçe](https://hasanhazirbulan.github.io/remino/tr/destek/)) pages are built from the [`docs`](docs/) folder with GitHub Pages.
+
+
 Remino stores its library in the app sandbox. When the device is signed in to iCloud, SwiftData syncs the library through the user’s private CloudKit database; otherwise it stays local. Image analysis and search run on-device. The app has no account system, analytics, or application backend. The system Photos picker may fetch a selected iCloud Photos asset, and standard iOS device backup settings apply.
 
 ## Run locally
