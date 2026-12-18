@@ -24,6 +24,8 @@
 		8E616FD230D4200000E1C963 /* RecallMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E616FD130D4200000E1C963 /* RecallMigration.swift */; };
 		8E616FD530D4300000E1C963 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8E616FD430D4300000E1C963 /* Localizable.xcstrings */; };
 		8E616FD730D4300000E1C963 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8E616FD630D4300000E1C963 /* InfoPlist.xcstrings */; };
+		8E616FD930D4400000E1C963 /* LibraryExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E616FD830D4400000E1C963 /* LibraryExport.swift */; };
+		8E616FDB30D4400000E1C963 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E616FDA30D4400000E1C963 /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,6 +60,8 @@
 		8E616FD330D4200000E1C963 /* Recall.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Recall.entitlements; sourceTree = "<group>"; };
 		8E616FD430D4300000E1C963 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		8E616FD630D4300000E1C963 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		8E616FD830D4400000E1C963 /* LibraryExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryExport.swift; sourceTree = "<group>"; };
+		8E616FDA30D4400000E1C963 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -118,6 +122,8 @@
 				8EE950D22C353F1900976008 /* Assets.xcassets */,
 				8EE950D42C353F1900976008 /* Preview Content */,
 				8E616F9D30D4121F00E1C963 /* Memory.swift */,
+				8E616FDA30D4400000E1C963 /* SettingsView.swift */,
+				8E616FD830D4400000E1C963 /* LibraryExport.swift */,
 				8E616FD130D4200000E1C963 /* RecallMigration.swift */,
 				8E616F9F30D4122000E1C963 /* MemoryIntelligence.swift */,
 				8E616FA130D4122000E1C963 /* MemorySearch.swift */,
@@ -301,6 +307,8 @@
 			files = (
 				8E616FA830D4125900E1C963 /* RecallDesign.swift in Sources */,
 				8E616F9E30D4121F00E1C963 /* Memory.swift in Sources */,
+				8E616FDB30D4400000E1C963 /* SettingsView.swift in Sources */,
+				8E616FD930D4400000E1C963 /* LibraryExport.swift in Sources */,
 				8E616FD230D4200000E1C963 /* RecallMigration.swift in Sources */,
 				8E616FA630D4125900E1C963 /* CaptureView.swift in Sources */,
 				8E616FAE30D412CC00E1C963 /* PreviewMemories.swift in Sources */,

@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "About": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakkında"
+          }
+        }
+      }
+    },
     "Add First Memory": {
       "localizations": {
         "tr": {
@@ -221,6 +231,16 @@
         }
       }
     },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
     "Edit": {
       "localizations": {
         "tr": {
@@ -237,6 +257,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydı Düzenle"
+          }
+        }
+      }
+    },
+    "Export Failed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa Aktarılamadı"
+          }
+        }
+      }
+    },
+    "Export Library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphaneyi Dışa Aktar"
           }
         }
       }
@@ -317,6 +357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlgili kayıtlar aranıyor…"
+          }
+        }
+      }
+    },
+    "Memories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlar"
           }
         }
       }
@@ -421,6 +471,26 @@
         }
       }
     },
+    "Privacy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik Politikası"
+          }
+        }
+      }
+    },
     "Private by design": {
       "localizations": {
         "tr": {
@@ -491,12 +561,42 @@
         }
       }
     },
+    "Remino couldn’t prepare the export. Check your device storage and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino dışa aktarmayı hazırlayamadı. Cihazınızın depolama alanını kontrol edip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Remino couldn’t save the export. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino dışa aktarılan klasörü kaydedemedi. Tekrar deneyin."
+          }
+        }
+      }
+    },
     "Remino couldn’t save this change. Try again.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Remino bu değişikliği kaydedemedi. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Remino reads text and labels on this device. It has no account, ads, or analytics, and nothing you save is sent to the developer.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino metinleri ve etiketleri bu cihazda okur. Hesap, reklam veya analiz içermez; kaydettiğiniz hiçbir şey geliştiriciye gönderilmez."
           }
         }
       }
@@ -547,6 +647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydedilen görsel"
+          }
+        }
+      }
+    },
+    "Saves a folder to Files with every image and a memories.json file that lists titles, descriptions, tags, and recognized text.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm görselleri ve başlık, açıklama, etiket ve tanınan metinleri listeleyen bir memories.json dosyasını içeren bir klasörü Dosyalar’a kaydeder."
           }
         }
       }
@@ -631,6 +741,36 @@
         }
       }
     },
+    "Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaş"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud in the Settings app to sync your library. Until then, memories stay on this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphanenizi eşzamanlamak için Ayarlar uygulamasında iCloud’a giriş yapın. O zamana kadar kayıtlarınız bu cihazda kalır."
+          }
+        }
+      }
+    },
     "Smart Collections": {
       "localizations": {
         "tr": {
@@ -657,6 +797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kütüphanenizi Oluşturun"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destek"
           }
         }
       }
@@ -791,12 +941,52 @@
         }
       }
     },
+    "Version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm"
+          }
+        }
+      }
+    },
+    "Your library syncs through your own iCloud account.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphaneniz kendi iCloud hesabınız üzerinden eşzamanlanır."
+          }
+        }
+      }
+    },
     "Your visual memory": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Görsel hafızanız"
+          }
+        }
+      }
+    },
+    "iCloud Sync Is Off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Eşzamanlama Kapalı"
+          }
+        }
+      }
+    },
+    "iCloud Sync Is On": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Eşzamanlama Açık"
           }
         }
       }

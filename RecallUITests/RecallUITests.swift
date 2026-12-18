@@ -42,6 +42,25 @@ struct RecallUITests {
         #expect(app.buttons["memory.Corner Café Receipt"].firstMatch.waitForExistence(timeout: 8))
     }
 
+    @Test func opensSettingsAndShareButton() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--seed-library"] + english
+        app.launch()
+        defer { app.terminate() }
+        let settings = app.buttons["library.settings"]
+        try #require(settings.waitForExistence(timeout: 8))
+        settings.tap()
+        try #require(app.buttons["settings.export"].waitForExistence(timeout: 5))
+        #expect(app.buttons["settings.export"].isEnabled)
+        #expect(app.staticTexts["Version"].exists)
+        app.buttons["settings.done"].tap()
+
+        let receipt = app.buttons["memory.Corner Café Receipt"].firstMatch
+        try #require(receipt.waitForExistence(timeout: 5))
+        receipt.tap()
+        #expect(app.buttons["detail.share"].waitForExistence(timeout: 5))
+    }
+
     @Test func searchesRecognizedTextAndEditsResult() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--seed-library"] + english

@@ -70,6 +70,11 @@ struct MemoryDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                ShareLink(item: SharedMemoryImage(id: memory.id, title: memory.title, container: context.container),
+                          preview: SharePreview(memory.title, image: sharePreview)) {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+                .accessibilityIdentifier("detail.share")
                 Button {
                     model.toggleFavorite(memory, in: context)
                 } label: {
@@ -95,6 +100,11 @@ struct MemoryDetailView: View {
         }
     }
 
+    private var sharePreview: Image {
+        if let thumbnail = MemoryImages.cached(memory.id, maxPixels: 180) { return Image(uiImage: thumbnail) }
+        return Image(systemName: memory.category.symbol)
+    }
+
     /// Reads the stored image in a background context so the main actor never touches the large file.
     private func loadImage() async {
         let uuid = memory.id
@@ -102,14 +112,8 @@ struct MemoryDetailView: View {
             image = hit
             return
         }
-        let container = context.container
-        let data = await Task.detached(priority: .userInitiated) { () -> Data? in
-            let background = ModelContext(container)
-            var descriptor = FetchDescriptor<Memory>(predicate: #Predicate { $0.id == uuid })
-            descriptor.fetchLimit = 1
-            return try? background.fetch(descriptor).first?.imageData
-        }.value
-        guard let data, !Task.isCancelled else { return }
+        guard let data = await MemoryFiles.imageData(for: uuid, in: context.container),
+              !Task.isCancelled else { return }
         image = await MemoryImages.load(data, id: uuid, maxPixels: Self.maxPixels)
     }
 

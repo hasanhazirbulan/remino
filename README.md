@@ -26,6 +26,7 @@ The demo uses the built-in sample library. Searching for **spinach** finds **Cor
 | Organize automatically | Vision recognizes text and suggests image labels. Local rules use those signals to assign a collection. |
 | Refine your library | Edit a memory’s title, description, tags, and collection. Favorite frequently used items or delete them from the library. |
 | Search inside images | Remino ranks matches across titles, metadata, and recognized text. Search supports word prefixes and ignores case and diacritics. |
+| Share and export | Share a memory’s image from its detail screen, or export the whole library from Settings as a folder with every image and a `memories.json` index. |
 | English and Turkish | The interface is localized in English and Turkish. Search folds Turkish letters, strips common Turkish suffixes, and maps Turkish words to English labels, so “faturalarım” finds a receipt that says “FATURA” and “kahve” finds one tagged “coffee”. |
 | Expand difficult queries | When direct search returns no results, the on-device language model can suggest alternative phrases on supported devices. |
 

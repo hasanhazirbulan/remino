@@ -15,6 +15,7 @@ struct ContentView: View {
     @State private var cameraPages: [Data] = []
     @State private var showCaptureOptions = false
     @State private var cameraPermissionDenied = false
+    @State private var showsSettings = false
     @Environment(\.openURL) private var openURL
 
     let skipOnboarding: Bool
@@ -53,6 +54,10 @@ struct ContentView: View {
                 DashboardView(memories: memories, onAdd: { showCaptureOptions = true })
                     .navigationTitle("Remino")
                     .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Settings", systemImage: "gearshape") { showsSettings = true }
+                                .accessibilityIdentifier("library.settings")
+                        }
                         ToolbarItem(placement: .primaryAction) {
                             Button("Add Memory", systemImage: "plus") { showCaptureOptions = true }
                                 .accessibilityIdentifier("library.add")
@@ -87,6 +92,7 @@ struct ContentView: View {
                     .accessibilityIdentifier("library.importProgress")
             }
         }
+        .sheet(isPresented: $showsSettings) { SettingsView() }
         .confirmationDialog("Add a Memory", isPresented: $showCaptureOptions, titleVisibility: .visible) {
             Button("Take Photo") { requestCamera(.photo) }
             Button("Scan Document") { requestCamera(.document) }

@@ -81,6 +81,47 @@ struct RecallTests {
         #expect(MemoryImages.decode(Data([1, 2, 3]), maxPixels: 180) == nil)
     }
 
+    @Test func makesSafeFileNames() {
+        #expect(MemoryFiles.fileName(for: "Trip: Lisbon/Porto") == "Trip Lisbon Porto")
+        #expect(MemoryFiles.fileName(for: "  ...  ") == String(localized: "Untitled Memory"))
+        #expect(MemoryFiles.fileName(for: String(repeating: "a", count: 90)).count == 60)
+    }
+
+    @Test @MainActor func exportsImagesAndIndexWithUniqueNames() throws {
+        let store = try RecallStore.make(inMemory: true)
+        let context = store.mainContext
+        for (title, byte) in [("Receipt", UInt8(1)), ("receipt", 2), ("Trip/Plan", 3)] {
+            context.insert(Memory(title: title, tags: ["t"], extractedText: "text \(byte)", category: .receipts,
+                                  imageData: Data([byte]), thumbnailData: Data()))
+        }
+        try context.save()
+        let parent = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: parent) }
+
+        let folder = try LibraryExporter.export(from: store, into: parent)
+        let index = try JSONDecoder.iso8601.decode([LibraryExporter.Record].self,
+                                                   from: Data(contentsOf: folder.appendingPathComponent("memories.json")))
+        #expect(index.count == 3)
+        #expect(Set(index.map(\.image)).count == 3)
+        #expect(index.contains { $0.image == "Trip Plan.jpg" })
+        for record in index {
+            let data = try Data(contentsOf: folder.appendingPathComponent(record.image))
+            #expect(data == Data([UInt8(record.recognizedText.split(separator: " ").last!)!]))
+        }
+        // Exporting again on the same day replaces the folder instead of mixing files.
+        #expect(try LibraryExporter.export(from: store, into: parent) == folder)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).count == 4)
+    }
+
+    @Test @MainActor func readsImageDataInBackground() async throws {
+        let store = try RecallStore.make(inMemory: true)
+        let memory = Memory(title: "Scan", category: .documents, imageData: Data([7, 8]), thumbnailData: Data())
+        store.mainContext.insert(memory)
+        try store.mainContext.save()
+        #expect(await MemoryFiles.imageData(for: memory.id, in: store) == Data([7, 8]))
+        #expect(await MemoryFiles.imageData(for: UUID(), in: store) == nil)
+    }
+
     @Test func bundlesTurkishTranslations() throws {
         let path = try #require(Bundle(for: RecallBundleToken.self).path(forResource: "tr", ofType: "lproj"))
         let turkish = try #require(Bundle(path: path))
@@ -190,6 +231,14 @@ struct RecallTests {
         #expect(analyzed.text.localizedCaseInsensitiveContains("SUBTOTAL"))
         #expect(!analyzed.thumbnail.isEmpty)
         #expect(MemoryClassifier.category(text: analyzed.text, labels: analyzed.labels) == .receipts)
+    }
+}
+
+private extension JSONDecoder {
+    static var iso8601: JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return decoder
     }
 }
 
