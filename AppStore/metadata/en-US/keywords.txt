@@ -1,0 +1,1 @@
+receipt,scanner,ocr,document,notes,invoice,organizer,archive,warranty,ticket,boarding pass,recipe

@@ -37,9 +37,9 @@ struct RecallUITests {
         let field = app.searchFields.firstMatch
         try #require(field.waitForExistence(timeout: 5))
         field.tap()
-        field.typeText("kahve")
-        // The sample receipt is tagged "coffee"; the Turkish query reaches it through synonyms.
-        #expect(app.buttons["memory.Corner Café Receipt"].firstMatch.waitForExistence(timeout: 8))
+        field.typeText("ıspanak")
+        // The Turkish sample receipt says "Ispanaklı"; dotless ı and the suffix must not block the match.
+        #expect(app.buttons["memory.Köşe Kafe Fişi"].firstMatch.waitForExistence(timeout: 8))
     }
 
     @Test func opensSettingsAndShareButton() throws {

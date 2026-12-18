@@ -1,0 +1,1 @@
+fiş,fatura,tarayıcı,belge,not,makbuz,ocr,arşiv,garanti,bilet,biniş kartı,tarif,düzenleyici

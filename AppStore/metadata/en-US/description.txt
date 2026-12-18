@@ -1,0 +1,27 @@
+Remino is a private library for the things you photograph so you won’t forget them: receipts, invoices, boarding passes, recipes, whiteboards, notes, and documents.
+
+Add an image and Remino reads the words in it, right on your device. Later, search for any word you remember, like “spinach” or “gate 12”, and find the photo that contains it, even if you never named it.
+
+CAPTURE ANYTHING
+• Take a photo, scan a multipage document, or import up to ten images from Photos at once
+• Each scanned page becomes its own memory
+
+FIND IT BY WHAT IT SAYS
+• Search titles, descriptions, tags, and the text recognized inside every image
+• Search ignores letter case and accents and matches the start of words
+• On devices with Apple Intelligence, Remino can suggest related phrases when a search comes up empty
+
+ORGANIZED FOR YOU
+• Smart Collections sort memories into Receipts, Documents, Travel, Food, Notes, and Photos
+• Edit titles, descriptions, tags, and collections, and keep favorites one tap away
+
+YOURS, ON YOUR DEVICES
+• Syncs through your own iCloud account to your iPhone and iPad
+• Share any image, copy recognized text, or export your whole library as a folder with every image and a readable index
+
+PRIVATE BY DESIGN
+• No account, ads, or analytics
+• Text recognition and search run on your device
+• Nothing you save is sent to the developer
+
+Remino works in English and Turkish.
