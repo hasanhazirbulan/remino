@@ -1,7 +1,9 @@
 import Testing
 import XCUIAutomation
 
+/// UI tests share one app process, so they must not run in parallel.
 @MainActor
+@Suite(.serialized)
 struct RecallUITests {
     @Test func completesOnboardingAndOpensAddMenu() throws {
         let app = XCUIApplication()
@@ -25,6 +27,7 @@ struct RecallUITests {
         let app = XCUIApplication()
         app.launchArguments = ["--seed-library"]
         app.launch()
+        defer { app.terminate() }
 
         let search = app.tabBars.buttons["Search"]
         try #require(search.waitForExistence(timeout: 8))
@@ -54,9 +57,12 @@ struct RecallUITests {
         let app = XCUIApplication()
         app.launchArguments = ["--seed-library"]
         app.launch()
-        app.tabBars.buttons["Favorites"].tap()
+        defer { app.terminate() }
+        let favoritesTab = app.tabBars.buttons["Favorites"]
+        try #require(favoritesTab.waitForExistence(timeout: 8))
+        favoritesTab.tap()
         let favorite = app.buttons["memory.Lisbon Boarding Pass"].firstMatch
-        try #require(favorite.waitForExistence(timeout: 5))
+        try #require(favorite.waitForExistence(timeout: 8))
         favorite.tap()
         let heart = app.buttons["detail.favorite"]
         try #require(heart.waitForExistence(timeout: 5))

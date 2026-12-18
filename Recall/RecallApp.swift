@@ -12,10 +12,6 @@ struct RecallApp: App {
         let arguments = ProcessInfo.processInfo.arguments
         let seeded = arguments.contains("--seed-library")
         let testOnboarding = arguments.contains("--test-onboarding")
-        #else
-        let seeded = false
-        let testOnboarding = false
-        #endif
         self.seeded = seeded
         if testOnboarding, let testPreferences = UserDefaults(suiteName: "Recall.OnboardingTests") {
             testPreferences.removeObject(forKey: "recall.didOnboard")
@@ -30,6 +26,11 @@ struct RecallApp: App {
         } catch {
             container = nil
         }
+        #else
+        seeded = false
+        preferences = .standard
+        container = try? RecallStore.make()
+        #endif
     }
 
     var body: some Scene {
