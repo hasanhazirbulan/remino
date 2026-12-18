@@ -8,11 +8,16 @@ struct MemoryDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
     @State private var confirmsDeletion = false
+    @State private var image: UIImage?
+    /// The image is at most 760 x 540 points, so 2,048 pixels covers it at 3x.
+    private static let maxPixels = 2048
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                if let image = UIImage(data: memory.imageData) {
+                if let image = image ?? MemoryImages.cached(memory.id, maxPixels: Self.maxPixels)
+                    ?? MemoryImages.cached(memory.id, maxPixels: 180) {
+                    // The row's thumbnail stands in until the full image is decoded.
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFit()
@@ -60,6 +65,7 @@ struct MemoryDetailView: View {
             .frame(maxWidth: .infinity)
         }
         .background(RecallDesign.background)
+        .task(id: memory.id) { await loadImage() }
         .navigationTitle("Memory")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -87,6 +93,24 @@ struct MemoryDetailView: View {
         } message: {
             Text("This removes the saved image and its details from Remino.")
         }
+    }
+
+    /// Reads the stored image in a background context so the main actor never touches the large file.
+    private func loadImage() async {
+        let uuid = memory.id
+        if let hit = MemoryImages.cached(uuid, maxPixels: Self.maxPixels) {
+            image = hit
+            return
+        }
+        let container = context.container
+        let data = await Task.detached(priority: .userInitiated) { () -> Data? in
+            let background = ModelContext(container)
+            var descriptor = FetchDescriptor<Memory>(predicate: #Predicate { $0.id == uuid })
+            descriptor.fetchLimit = 1
+            return try? background.fetch(descriptor).first?.imageData
+        }.value
+        guard let data, !Task.isCancelled else { return }
+        image = await MemoryImages.load(data, id: uuid, maxPixels: Self.maxPixels)
     }
 
     private func section(_ heading: LocalizedStringKey, content: String) -> some View {

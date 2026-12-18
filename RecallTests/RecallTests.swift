@@ -54,6 +54,33 @@ struct RecallTests {
         #expect(MemorySearch.stems("faturalarim").contains("fatura"))
     }
 
+    @Test func ranksByScoreThenNewest() {
+        func item(_ id: Int, title: String, text: String = "", daysAgo: Double) -> MemorySearch.Indexed<Int> {
+            MemorySearch.Indexed(id: id, createdAt: .now.addingTimeInterval(-daysAgo * 86_400), entry: MemorySearch.Entry(
+                title: title, notes: "", tags: [], text: text, category: "photos"))
+        }
+        let index = [
+            item(1, title: "Old coffee receipt", daysAgo: 9),
+            item(2, title: "Market", text: "coffee beans", daysAgo: 1),
+            item(3, title: "New coffee receipt", daysAgo: 2),
+            item(4, title: "Mountain", daysAgo: 0)
+        ]
+        // Title matches outrank text matches; newer first among equal scores; non-matches are dropped.
+        #expect(MemorySearch.rank(index, query: "coffee") == [3, 1, 2])
+        #expect(MemorySearch.rank(index, query: "kahve") == [3, 1, 2])
+    }
+
+    @Test @MainActor func decodesImagesAtDisplaySize() throws {
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 3200, height: 1600),
+                                               format: { let f = UIGraphicsImageRendererFormat(); f.scale = 1; return f }())
+        let data = renderer.jpegData(withCompressionQuality: 0.8) { context in
+            UIColor.systemTeal.setFill(); context.fill(CGRect(x: 0, y: 0, width: 3200, height: 1600))
+        }
+        let image = try #require(MemoryImages.decode(data, maxPixels: 180))
+        #expect(max(image.size.width * image.scale, image.size.height * image.scale) <= 180)
+        #expect(MemoryImages.decode(Data([1, 2, 3]), maxPixels: 180) == nil)
+    }
+
     @Test func bundlesTurkishTranslations() throws {
         let path = try #require(Bundle(for: RecallBundleToken.self).path(forResource: "tr", ofType: "lproj"))
         let turkish = try #require(Bundle(path: path))

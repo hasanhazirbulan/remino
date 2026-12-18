@@ -45,7 +45,7 @@ flowchart LR
     F --> A
 ```
 
-`LibraryViewModel` coordinates imports and saves, edits, favorites, and deletions. `VisionImageAnalyzer` normalizes orientation, creates a JPEG up to 3,200 pixels on its longest edge and a thumbnail, and extracts text and image labels. `RecallStore` configures SwiftData, and the `Memory` model uses external storage for image data. Each shipped model shape is frozen as a `VersionedSchema` in `RecallMigration.swift`, and `RecallMigrationPlan` upgrades older stores. Change the model only by adding a new schema version and migration stage.
+`LibraryViewModel` coordinates imports and saves, edits, favorites, and deletions. `VisionImageAnalyzer` normalizes orientation, creates a JPEG up to 3,200 pixels on its longest edge and a thumbnail, and extracts text and image labels. `RecallStore` configures SwiftData, and the `Memory` model uses external storage for image data. Search keeps a token index that is rebuilt off the main actor only when memories change, and ranks each query in the background. `MemoryImages` decodes thumbnails and detail images off the main actor at their display size and caches them. Each shipped model shape is frozen as a `VersionedSchema` in `RecallMigration.swift`, and `RecallMigrationPlan` upgrades older stores. Change the model only by adding a new schema version and migration stage.
 
 ```mermaid
 flowchart TD

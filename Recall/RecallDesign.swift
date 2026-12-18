@@ -1,4 +1,43 @@
+import ImageIO
 import SwiftUI
+
+/// Decodes stored JPEGs off the main actor at the size they are shown, and keeps recent ones.
+/// A memory's images never change after import, so its id and the size form a stable key.
+enum MemoryImages {
+    private static let cache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.totalCostLimit = 64 * 1024 * 1024
+        return cache
+    }()
+
+    static func key(_ id: UUID, maxPixels: Int) -> NSString { "\(id.uuidString)-\(maxPixels)" as NSString }
+
+    static func cached(_ id: UUID, maxPixels: Int) -> UIImage? {
+        cache.object(forKey: key(id, maxPixels: maxPixels))
+    }
+
+    static func load(_ data: Data, id: UUID, maxPixels: Int) async -> UIImage? {
+        if let hit = cached(id, maxPixels: maxPixels) { return hit }
+        let image = await Task.detached(priority: .userInitiated) { decode(data, maxPixels: maxPixels) }.value
+        if let image, let cgImage = image.cgImage {
+            cache.setObject(image, forKey: key(id, maxPixels: maxPixels),
+                            cost: cgImage.bytesPerRow * cgImage.height)
+        }
+        return image
+    }
+
+    /// Downsamples while decoding, so a 3,200-pixel photo never expands to full size in memory.
+    static func decode(_ data: Data, maxPixels: Int) -> UIImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                  kCGImageSourceCreateThumbnailFromImageAlways: true,
+                  kCGImageSourceCreateThumbnailWithTransform: true,
+                  kCGImageSourceShouldCacheImmediately: true,
+                  kCGImageSourceThumbnailMaxPixelSize: maxPixels
+              ] as CFDictionary) else { return nil }
+        return UIImage(cgImage: image)
+    }
+}
 
 enum RecallDesign {
     static let accent = Color.accentColor
@@ -107,10 +146,14 @@ struct OnboardingView: View {
 
 struct MemoryThumbnail: View {
     let memory: Memory
+    /// Rows show thumbnails at 56 points, so 3x that covers every display.
+    private static let maxPixels = 180
+    @State private var loaded: UIImage?
+    @State private var failed = false
 
     var body: some View {
         GeometryReader { proxy in
-            if let image = UIImage(data: memory.thumbnailData) {
+            if let image = loaded ?? MemoryImages.cached(memory.id, maxPixels: Self.maxPixels) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()
@@ -119,13 +162,20 @@ struct MemoryThumbnail: View {
             } else {
                 memory.category.tint.opacity(0.15)
                     .overlay {
-                        Image(systemName: memory.category.symbol)
-                            .foregroundStyle(memory.category.tint)
+                        if failed {
+                            Image(systemName: memory.category.symbol)
+                                .foregroundStyle(memory.category.tint)
+                        }
                     }
             }
         }
         .clipShape(.rect(cornerRadius: 12))
         .accessibilityHidden(true)
+        .task(id: memory.id) {
+            guard MemoryImages.cached(memory.id, maxPixels: Self.maxPixels) == nil else { return }
+            loaded = await MemoryImages.load(memory.thumbnailData, id: memory.id, maxPixels: Self.maxPixels)
+            failed = loaded == nil
+        }
     }
 }
 

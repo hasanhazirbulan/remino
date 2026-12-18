@@ -1,7 +1,30 @@
 import Foundation
 
 enum MemorySearch {
-    struct Entry {
+    /// A memory's searchable words, tokenized once so each query only compares sets.
+    struct Entry: Sendable {
+        let title: Set<String>
+        let metadata: Set<String>
+        let text: Set<String>
+
+        init(title: String, notes: String, tags: [String], text: String, category: String) {
+            self.title = Set(MemorySearch.tokens(title))
+            metadata = Set(MemorySearch.tokens(notes + " " + tags.joined(separator: " ") + " " + category))
+            self.text = Set(MemorySearch.tokens(text))
+        }
+
+        init(_ memory: Memory) {
+            self.init(Source(memory))
+        }
+
+        init(_ source: Source) {
+            self.init(title: source.title, notes: source.notes, tags: source.tags, text: source.text,
+                      category: source.category)
+        }
+    }
+
+    /// The raw strings of a memory, read on the main actor and tokenized elsewhere.
+    struct Source: Sendable {
         let title: String
         let notes: String
         let tags: [String]
@@ -26,7 +49,7 @@ enum MemorySearch {
         "su", "bu", "lutfen", "hani", "kaydettigim"
     ]
     /// Turkish queries also reach English image labels and English text, and the reverse.
-    private static let synonyms = [
+    fileprivate static let synonyms = [
         "receipt": ["receipts", "invoice", "subtotal", "fis", "fatura", "makbuz"],
         "flight": ["boarding", "airplane", "travel", "ucus", "binis", "bilet"],
         "recipe": ["ingredients", "cooking", "tarif", "malzemeler"],
@@ -74,18 +97,40 @@ enum MemorySearch {
         return result
     }
 
-    private static func terms(_ query: String) -> [String] {
+    fileprivate static func terms(_ query: String) -> [String] {
         let all = tokens(query)
         let keywords = all.filter { !filler.contains($0) }
         return Array(Set(keywords.isEmpty ? all : keywords))
     }
 
+    /// A query prepared once: its terms, each with direct and stemmed candidates.
+    struct Query: Sendable {
+        struct Term: Sendable {
+            let direct: [String]
+            let stemmed: [String]
+        }
+        let direct: [Term]
+        let alternatives: [[Term]]
+
+        init(_ query: String, alternatives: [String] = []) {
+            func prepare(_ phrase: String) -> [Term] {
+                MemorySearch.terms(phrase).map { term in
+                    Term(direct: [term] + (MemorySearch.synonyms[term] ?? []),
+                         stemmed: MemorySearch.stems(term).dropFirst().flatMap { [$0] + (MemorySearch.synonyms[$0] ?? []) })
+                }
+            }
+            direct = prepare(query)
+            self.alternatives = alternatives.map(prepare)
+        }
+    }
+
     static func score(_ entry: Entry, query: String, alternatives: [String] = []) -> Int {
-        let title = Set(tokens(entry.title))
-        let metadata = Set(tokens(entry.notes + " " + entry.tags.joined(separator: " ") + " " + entry.category))
-        let text = Set(tokens(entry.text))
-        func weight(_ candidates: [String], minimumPrefix: Int = 3) -> Int {
-            for (words, weight) in [(title, 5), (metadata, 3), (text, 2)] {
+        score(entry, Query(query, alternatives: alternatives))
+    }
+
+    static func score(_ entry: Entry, _ query: Query) -> Int {
+        func weight(_ candidates: [String], minimumPrefix: Int) -> Int {
+            for (words, weight) in [(entry.title, 5), (entry.metadata, 3), (entry.text, 2)] {
                 if candidates.contains(where: { candidate in
                     words.contains(candidate)
                         || (candidate.count >= minimumPrefix && words.contains { $0.hasPrefix(candidate) })
@@ -93,20 +138,43 @@ enum MemorySearch {
             }
             return 0
         }
-        func match(_ term: String) -> Int {
-            let direct = weight([term] + (synonyms[term] ?? []))
+        func match(_ term: Query.Term) -> Int {
+            let direct = weight(term.direct, minimumPrefix: 3)
             if direct > 0 { return direct }
-            // Suffix stripping only as a fallback, so "pasta" never widens to "pas" and matches "passport".
+            // Suffix stripping only as a fallback, so "pasta" never widens to "pas".
             // Short stems match whole words only: "pas" must not reach "passport".
-            return weight(stems(term).dropFirst().flatMap { [$0] + (synonyms[$0] ?? []) }, minimumPrefix: 4)
+            return weight(term.stemmed, minimumPrefix: 4)
         }
-        func scorePhrase(_ phrase: String) -> Int {
-            let weights = terms(phrase).map(match)
-            guard weights.allSatisfy({ $0 > 0 }) else { return 0 }
-            return weights.reduce(0, +)
+        func scorePhrase(_ terms: [Query.Term]) -> Int {
+            guard !terms.isEmpty else { return 0 }
+            var total = 0
+            for term in terms {
+                let value = match(term)
+                if value == 0 { return 0 }
+                total += value
+            }
+            return total
         }
-        let direct = scorePhrase(query)
+        let direct = scorePhrase(query.direct)
         if direct > 0 { return 100 + direct }
-        return alternatives.map(scorePhrase).max() ?? 0
+        return query.alternatives.map(scorePhrase).max() ?? 0
+    }
+
+    /// One memory in the search index.
+    struct Indexed<ID: Hashable & Sendable>: Sendable {
+        let id: ID
+        let createdAt: Date
+        let entry: Entry
+    }
+
+    /// Matching ids, best score first and newest first among equals. Safe to call off the main actor.
+    static func rank<ID>(_ index: [Indexed<ID>], query: String, alternatives: [String] = []) -> [ID] {
+        let prepared = Query(query, alternatives: alternatives)
+        return index.compactMap { item -> (Indexed<ID>, Int)? in
+            let value = score(item.entry, prepared)
+            return value > 0 ? (item, value) : nil
+        }
+        .sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.createdAt > $1.0.createdAt }
+        .map(\.0.id)
     }
 }
