@@ -159,6 +159,16 @@ private struct MemoryEditor: View {
                 } footer: {
                     Text("Separate tags with commas.")
                 }
+                Section {
+                    TextField("Recognized Text", text: $draft.text, axis: .vertical)
+                        .lineLimit(3...12)
+                        .font(.callout.monospaced())
+                        .accessibilityIdentifier("editor.text")
+                } header: {
+                    Text("Recognized Text")
+                } footer: {
+                    Text("Fix any words that were read wrong. Search uses this text.")
+                }
             }
             .navigationTitle("Edit Memory")
             .navigationBarTitleDisplayMode(.inline)

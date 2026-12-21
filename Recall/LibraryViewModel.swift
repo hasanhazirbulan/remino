@@ -57,6 +57,7 @@ final class LibraryViewModel {
             memory.notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
             memory.tags = draft.cleanTags
             memory.category = draft.category
+            memory.extractedText = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
         }
     }
 

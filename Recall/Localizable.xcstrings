@@ -311,6 +311,16 @@
         }
       }
     },
+    "Fix any words that were read wrong. Search uses this text.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanlış okunan kelimeleri düzeltebilirsiniz. Arama bu metni kullanır."
+          }
+        }
+      }
+    },
     "Food": {
       "localizations": {
         "tr": {

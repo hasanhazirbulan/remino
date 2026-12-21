@@ -78,12 +78,14 @@ struct MemoryDraft {
     var notes: String
     var tags: String
     var category: MemoryCategory
+    var text: String
 
     init(_ memory: Memory) {
         title = memory.title
         notes = memory.notes
         tags = memory.tags.joined(separator: ", ")
         category = memory.category
+        text = memory.extractedText
     }
 
     var cleanTitle: String { title.trimmingCharacters(in: .whitespacesAndNewlines) }

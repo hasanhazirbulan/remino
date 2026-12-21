@@ -141,6 +141,7 @@ struct SearchView: View {
             hasher.combine(memory.notes)
             hasher.combine(memory.tags)
             hasher.combine(memory.categoryRaw)
+            hasher.combine(memory.extractedText)
         }
         return hasher.finalize()
     }

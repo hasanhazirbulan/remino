@@ -43,8 +43,12 @@ struct VisionImageAnalyzer: ImageAnalyzing {
             try? handler.perform([recognize])
             try Task.checkCancellation()
             try? handler.perform([classify])
-            let text = recognize.results?.compactMap { $0.topCandidates(1).first?.string }
-                .joined(separator: "\n") ?? ""
+            let text = RecognizedLayout.text(from: (recognize.results ?? []).compactMap { observation in
+                observation.topCandidates(1).first.map {
+                    RecognizedLayout.Line(text: $0.string, box: observation.boundingBox,
+                                          from: observation.topLeft, to: observation.topRight)
+                }
+            })
             let labels = classify.results?.filter { $0.confidence >= 0.25 }.prefix(5)
                 .map { $0.identifier.replacingOccurrences(of: "_", with: " ") } ?? []
             return AnalyzedImage(image: stored, thumbnail: small, text: text, labels: labels)
@@ -73,6 +77,84 @@ struct VisionImageAnalyzer: ImageAnalyzing {
             kCGImageDestinationLossyCompressionQuality: quality
         ] as CFDictionary)
         return CGImageDestinationFinalize(destination) ? buffer as Data : nil
+    }
+}
+
+/// Turns Vision's text lines into readable text.
+///
+/// Vision reads a receipt's item names and its price column as separate lines, so the
+/// prices end up in a block of their own. A short fragment that is mostly a number (a price,
+/// a quantity, a date) is moved onto the line it sits level with. Lines of words are never
+/// joined to each other, so the columns of a magazine page stay apart.
+enum RecognizedLayout {
+    struct Line {
+        let text: String
+        /// Normalized, origin at the bottom left, as Vision reports it.
+        let box: CGRect
+        /// Rise per unit of width along the top edge, nonzero when the photo is tilted.
+        let slope: CGFloat
+
+        init(text: String, box: CGRect, from start: CGPoint? = nil, to end: CGPoint? = nil) {
+            self.text = text
+            self.box = box
+            if let start, let end, end.x - start.x > 0.001 {
+                slope = (end.y - start.y) / (end.x - start.x)
+            } else {
+                slope = 0
+            }
+        }
+    }
+
+    static func text(from lines: [Line]) -> String {
+        let lines = lines.filter { line in line.text.contains { $0.isLetter || $0.isNumber } }
+        let fragment = lines.map { $0.box.width < 0.3 && isMostlyNumber($0.text) }
+        var owner = Array(lines.indices)
+        var taken = Array(repeating: false, count: lines.count)
+        // Text lines claim their numbers first, so a price Vision lists before its item
+        // still joins it; leftover numbers then pair up with each other ("VAT 10%  4.50").
+        for claimsFragments in [false, true] {
+            for index in lines.indices where fragment[index] == claimsFragments && !taken[index] {
+                taken[index] = true
+                var row = [index]
+                for other in lines.indices where fragment[other] && !taken[other]
+                    && row.allSatisfy({ !lines[$0].box.intersects(lines[other].box) })
+                    && row.contains(where: { level(lines[other].box, lines[$0].box, slope: slope(near: $0, in: lines)) }) {
+                    taken[other] = true
+                    owner[other] = index
+                    row.append(other)
+                }
+            }
+        }
+        return lines.indices.filter { owner[$0] == $0 }.map { leader in
+            lines.indices.filter { owner[$0] == leader }
+                .sorted { lines[$0].box.minX < lines[$1].box.minX }
+                .map { lines[$0].text.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
+                .joined(separator: " ")
+        }.joined(separator: "\n")
+    }
+
+    /// A price, quantity, or date ("240,00", "85,50 TL", "x2"), not words that end in a number.
+    private static func isMostlyNumber(_ text: String) -> Bool {
+        let digits = text.filter(\.isNumber).count
+        return digits > 0 && text.filter(\.isLetter).count <= digits
+    }
+
+    /// The tilt around a line: the median over the nearest long lines. A photo taken at an
+    /// angle tilts each part of the page differently, and one blurry line can report a wrong tilt.
+    private static func slope(near index: Int, in lines: [Line]) -> CGFloat {
+        let y = lines[index].box.midY
+        let nearby = lines.filter { $0.box.width > 0.15 }
+            .sorted { abs($0.box.midY - y) < abs($1.box.midY - y) }
+            .prefix(5).map(\.slope).sorted()
+        return nearby.isEmpty ? 0 : nearby[nearby.count / 2]
+    }
+
+    /// Whether `fragment` sits on the same line as `line`, following the page's tilt.
+    private static func level(_ fragment: CGRect, _ line: CGRect, slope: CGFloat) -> Bool {
+        let expected = line.midY + slope * (fragment.midX - line.midX)
+        // A tilted line's box is taller than its text, so measure against the shorter box.
+        let height = min(fragment.height, line.height)
+        return height > 0 && abs(fragment.midY - expected) <= height * 0.5
     }
 }
 

@@ -154,6 +154,8 @@ struct RecallTests {
         draft.tags = " market, Market, fruit "
         draft.category = .food
         draft.notes = "Saturday supplies"
+        #expect(draft.text == "Market Receipt\nSubtotal 10.00")
+        draft.text = "Market Receipt\nSubtotal 12.00\n"
         #expect(model.save(draft, to: memory, in: context))
         model.toggleFavorite(memory, in: context)
 
@@ -162,6 +164,7 @@ struct RecallTests {
         #expect(reloaded.notes == "Saturday supplies")
         #expect(reloaded.tags == ["market", "fruit"])
         #expect(reloaded.category == .food)
+        #expect(reloaded.extractedText == "Market Receipt\nSubtotal 12.00")
         #expect(reloaded.isFavorite)
 
         #expect(model.delete(memory, in: context))
@@ -224,6 +227,40 @@ struct RecallTests {
         _ = try RecallStore.open(ModelConfiguration(
             "Recall", schema: RecallStore.schema, url: directory.appendingPathComponent("Recall.store"),
             cloudKitDatabase: .private("iCloud.com.hasanovic.recall")))
+    }
+
+    /// Lines as Vision returns them for a receipt photographed tilted: item names first,
+    /// then the price column, each box higher toward the right.
+    @Test func joinsPricesToTheirItemsOnATiltedReceipt() {
+        let tilt: CGFloat = 0.06
+        func line(_ text: String, x: CGFloat, row: Int, width: CGFloat) -> RecognizedLayout.Line {
+            let y = 0.8 - CGFloat(row) * 0.06 + tilt * x
+            let box = CGRect(x: x, y: y, width: width, height: 0.03 + tilt * width)
+            return .init(text: text, box: box, from: CGPoint(x: x, y: y + 0.03 + tilt * width),
+                         to: CGPoint(x: x + width, y: y + 0.03 + tilt * (2 * width)))
+        }
+        let text = RecognizedLayout.text(from: [
+            line("CORNER  CAFÉ", x: 0.2, row: 0, width: 0.4),
+            line("Flat White", x: 0.2, row: 1, width: 0.25),
+            line("Spinach Pastry", x: 0.2, row: 2, width: 0.3),
+            line("•••", x: 0.2, row: 3, width: 0.1),
+            line("8.00", x: 0.7, row: 1, width: 0.1),
+            line("TOTAL", x: 0.2, row: 4, width: 0.12),
+            line("5.50", x: 0.7, row: 2, width: 0.1),
+            line("13.50", x: 0.7, row: 4, width: 0.1)
+        ])
+        #expect(text == "CORNER CAFÉ\nFlat White 8.00\nSpinach Pastry 5.50\nTOTAL 13.50")
+    }
+
+    @Test func keepsColumnsOfWordsApart() {
+        func line(_ text: String, x: CGFloat, row: Int) -> RecognizedLayout.Line {
+            .init(text: text, box: CGRect(x: x, y: 0.8 - CGFloat(row) * 0.05, width: 0.2, height: 0.03))
+        }
+        let text = RecognizedLayout.text(from: [
+            line("left column first", x: 0.05, row: 0), line("ends in 2024", x: 0.05, row: 1),
+            line("right column first", x: 0.55, row: 0), line("page 12", x: 0.55, row: 1)
+        ])
+        #expect(text == "left column first\nends in 2024\nright column first\npage 12")
     }
 
     @Test @MainActor func visionRecognizesTurkishReceipt() async throws {
