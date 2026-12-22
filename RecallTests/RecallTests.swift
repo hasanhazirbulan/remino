@@ -171,6 +171,31 @@ struct RecallTests {
         #expect(try context.fetchCount(FetchDescriptor<Memory>()) == 0)
     }
 
+    @Test @MainActor func recognizesTextAgainWithoutTouchingEdits() async throws {
+        let store = try RecallStore.make(inMemory: true)
+        let context = store.mainContext
+        let model = LibraryViewModel(analyzer: FakeAnalyzer())
+        let memory = Memory(title: "My receipt", tags: ["mine"], extractedText: "Markct Rcceipt",
+                            category: .documents, imageData: Data([1]), thumbnailData: Data([1]))
+        let blank = Memory(title: "No image", extractedText: "kept", category: .photos,
+                           imageData: Data(), thumbnailData: Data())
+        context.insert(memory)
+        context.insert(blank)
+        try context.save()
+
+        await model.recognizeTextAgain(for: memory, in: context)
+        #expect(memory.extractedText == "Market Receipt\nSubtotal 10.00")
+        #expect(memory.title == "My receipt")
+        #expect(memory.tags == ["mine"])
+        #expect(memory.category == .documents)
+        #expect(model.errorMessage == nil)
+        #expect(model.recognizingID == nil)
+
+        await model.recognizeTextAgain(for: blank, in: context)
+        #expect(blank.extractedText == "kept")
+        #expect(model.errorMessage != nil)
+    }
+
     @Test @MainActor func diskStoreReopensWithImageAndMetadata() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

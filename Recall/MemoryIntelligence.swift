@@ -13,6 +13,14 @@ struct AnalyzedImage: Sendable {
 
 protocol ImageAnalyzing: Sendable {
     func analyze(_ data: Data) async throws -> AnalyzedImage
+    /// Only the text, for reading a saved image again.
+    func recognizeText(in data: Data) async throws -> String
+}
+
+extension ImageAnalyzing {
+    func recognizeText(in data: Data) async throws -> String {
+        try await analyze(data).text
+    }
 }
 
 enum CaptureError: LocalizedError {
@@ -34,21 +42,12 @@ struct VisionImageAnalyzer: ImageAnalyzing {
                   let small = Self.encode(thumbnail, quality: 0.78) else {
                 throw CaptureError.unreadableImage
             }
-            let recognize = VNRecognizeTextRequest()
-            recognize.recognitionLevel = .accurate
-            recognize.automaticallyDetectsLanguage = true
-            let classify = VNClassifyImageRequest()
             let handler = VNImageRequestHandler(cgImage: image)
-            // Each request can fail independently on devices with limited Vision support.
-            try? handler.perform([recognize])
+            let text = Self.recognizeText(with: handler)
             try Task.checkCancellation()
+            let classify = VNClassifyImageRequest()
+            // Each request can fail independently on devices with limited Vision support.
             try? handler.perform([classify])
-            let text = RecognizedLayout.text(from: (recognize.results ?? []).compactMap { observation in
-                observation.topCandidates(1).first.map {
-                    RecognizedLayout.Line(text: $0.string, box: observation.boundingBox,
-                                          from: observation.topLeft, to: observation.topRight)
-                }
-            })
             let labels = classify.results?.filter { $0.confidence >= 0.25 }.prefix(5)
                 .map { $0.identifier.replacingOccurrences(of: "_", with: " ") } ?? []
             return AnalyzedImage(image: stored, thumbnail: small, text: text, labels: labels)
@@ -58,6 +57,35 @@ struct VisionImageAnalyzer: ImageAnalyzing {
         } onCancel: {
             work.cancel()
         }
+    }
+
+    func recognizeText(in data: Data) async throws -> String {
+        let work = Task.detached(priority: .userInitiated) {
+            guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+                  let image = Self.resize(source, to: 3200) else {
+                throw CaptureError.unreadableImage
+            }
+            try Task.checkCancellation()
+            return Self.recognizeText(with: VNImageRequestHandler(cgImage: image))
+        }
+        return try await withTaskCancellationHandler {
+            try await work.value
+        } onCancel: {
+            work.cancel()
+        }
+    }
+
+    private static func recognizeText(with handler: VNImageRequestHandler) -> String {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.automaticallyDetectsLanguage = true
+        try? handler.perform([request])
+        return RecognizedLayout.text(from: (request.results ?? []).compactMap { observation in
+            observation.topCandidates(1).first.map {
+                RecognizedLayout.Line(text: $0.string, box: observation.boundingBox,
+                                      from: observation.topLeft, to: observation.topRight)
+            }
+        })
     }
 
     private static func resize(_ source: CGImageSource, to size: Int) -> CGImage? {

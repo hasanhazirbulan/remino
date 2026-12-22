@@ -1,0 +1,28 @@
+1. Screen recording
+A screen recording from a physical iPhone running the latest iOS is attached to our reply in App Store Connect. It starts by launching the app and shows the typical flow: onboarding, adding a photo of a receipt, searching for a word printed in it, opening the memory, editing, sharing, favorites, and exporting the library. Remino has no accounts, no user-generated content shared with other people, and no paid content.
+
+2. Purpose and audience
+Remino is a private library for photos with text in them: receipts, documents, handwritten notes, tickets, and boarding passes. These photos usually get lost in the camera roll, and the one detail you need is hard to find again. Remino reads the text in each image on the device, files the image into a collection (Receipts, Documents, Travel, Food, Notes, Photos), and lets you find it later by any word printed in it. It is for anyone who keeps paper records, in English or Turkish.
+
+3. Setup and main features
+No sign-in, account, or sample files are needed. Any printed receipt or page works.
+- Library tab: tap + and choose Take Photo, Scan Document, or Choose Photos. The text is recognized and the memory is saved.
+- Search tab: type a word printed in the image (for example a store name or an item on a receipt).
+- Open a memory to see the recognized text, copy it, share the image, add it to Favorites, edit its title, description, collection, tags, and recognized text, read the text again with Recognize Again, or delete it.
+- The gear button opens Settings: iCloud status and Export Library, which saves all images and a JSON index to Files.
+iCloud sync is optional and uses the device's own iCloud account.
+
+4. External services
+None from third parties. Remino has no servers, accounts, analytics, ads, or third-party SDKs. It uses only Apple frameworks:
+- Vision and VisionKit: on-device text recognition, image classification, and the document camera.
+- SwiftData with CloudKit: optional sync through the user's own private iCloud database, which the developer cannot access.
+- Foundation Models: on-device Apple Intelligence, used only to suggest related search words when a search finds no direct match, and only on devices where Apple Intelligence is available and turned on.
+
+5. Regional differences
+The app works the same in all regions. The interface is in English and Turkish. The only difference is the related-search suggestions, which depend on Apple Intelligence being available on the device and in the user's region and language; everything else works without it.
+
+6. Regulated industry or third-party material
+Not applicable. Remino is not in a regulated industry and contains no third-party protected material.
+
+7. In-App Purchase
+None. Remino is free and has no In-App Purchases or paid features.

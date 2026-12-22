@@ -8,6 +8,7 @@ struct MemoryDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
     @State private var confirmsDeletion = false
+    @State private var confirmsRecognition = false
     @State private var image: UIImage?
     /// The image is at most 760 x 540 points, so 2,048 pixels covers it at 3x.
     private static let maxPixels = 2048
@@ -43,16 +44,15 @@ struct MemoryDetailView: View {
                 if !memory.tags.isEmpty {
                     section("Tags", content: ListFormatter.localizedString(byJoining: memory.tags))
                 }
-                if !memory.extractedText.isEmpty {
+                if memory.extractedText.isEmpty {
+                    recognizeButton("Recognize Text")
+                } else {
                     VStack(alignment: .leading, spacing: 8) {
                         section("Recognized Text", content: memory.extractedText)
-                        Button("Copy Text", systemImage: "document.on.document") {
-                            UIPasteboard.general.setItems(
-                                [["public.utf8-plain-text": memory.extractedText]],
-                                options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(300)]
-                            )
+                        ViewThatFits(in: .horizontal) {
+                            HStack { textActions }
+                            VStack(alignment: .leading) { textActions }
                         }
-                        .buttonStyle(.bordered)
                     }
                 }
                 Button("Delete Memory", systemImage: "trash", role: .destructive) {
@@ -90,6 +90,13 @@ struct MemoryDetailView: View {
         .sheet(isPresented: $isEditing) {
             MemoryEditor(memory: memory, model: model)
         }
+        .confirmationDialog("Recognize text again?", isPresented: $confirmsRecognition,
+                            titleVisibility: .visible) {
+            Button("Recognize Again") { recognize() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This replaces the current text, including any corrections you made.")
+        }
         .alert("Delete this memory?", isPresented: $confirmsDeletion) {
             Button("Delete", role: .destructive) {
                 if model.delete(memory, in: context) { dismiss() }
@@ -98,6 +105,39 @@ struct MemoryDetailView: View {
         } message: {
             Text("This removes the saved image and its details from Remino.")
         }
+    }
+
+    @ViewBuilder private var textActions: some View {
+        Button("Copy Text", systemImage: "document.on.document") {
+            UIPasteboard.general.setItems(
+                [["public.utf8-plain-text": memory.extractedText]],
+                options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(300)]
+            )
+        }
+        .buttonStyle(.bordered)
+        recognizeButton("Recognize Again")
+    }
+
+    /// Reads the saved image's text again. Text already there may hold the person's
+    /// corrections, so replacing it is confirmed first.
+    private func recognizeButton(_ title: LocalizedStringKey) -> some View {
+        let isRunning = model.recognizingID == memory.id
+        return Button {
+            if memory.extractedText.isEmpty { recognize() } else { confirmsRecognition = true }
+        } label: {
+            Label {
+                Text(title)
+            } icon: {
+                if isRunning { ProgressView() } else { Image(systemName: "text.viewfinder") }
+            }
+        }
+        .buttonStyle(.bordered)
+        .disabled(model.recognizingID != nil)
+        .accessibilityIdentifier("detail.recognize")
+    }
+
+    private func recognize() {
+        Task { await model.recognizeTextAgain(for: memory, in: context) }
     }
 
     private var sharePreview: Image {

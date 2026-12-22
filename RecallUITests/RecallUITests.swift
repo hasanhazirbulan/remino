@@ -59,6 +59,20 @@ struct RecallUITests {
         try #require(receipt.waitForExistence(timeout: 5))
         receipt.tap()
         #expect(app.buttons["detail.share"].waitForExistence(timeout: 5))
+
+        let recognize = app.buttons["detail.recognize"]
+        try #require(recognize.waitForExistence(timeout: 5))
+        recognize.tap()
+        let confirm = app.sheets.buttons["Recognize Again"].firstMatch
+        try #require(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        // Vision reads the seeded image again; the button is enabled once it is done.
+        let deadline = Date.now.addingTimeInterval(20)
+        repeat { usleep(250_000) } while !recognize.isEnabled && Date.now < deadline
+        #expect(recognize.isEnabled)
+        #expect(!app.alerts.firstMatch.exists)
+        let text = app.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] 'Spinach'")).firstMatch
+        #expect(text.waitForExistence(timeout: 5))
     }
 
     @Test func searchesRecognizedTextAndEditsResult() throws {

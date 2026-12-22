@@ -441,6 +441,16 @@
         }
       }
     },
+    "No text was found in this image.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu görselde metin bulunamadı."
+          }
+        }
+      }
+    },
     "Notes": {
       "localizations": {
         "tr": {
@@ -531,6 +541,36 @@
         }
       }
     },
+    "Recognize Again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden Tanı"
+          }
+        }
+      }
+    },
+    "Recognize Text": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni Tanı"
+          }
+        }
+      }
+    },
+    "Recognize text again?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin yeniden tanınsın mı?"
+          }
+        }
+      }
+    },
     "Recognized Text": {
       "localizations": {
         "tr": {
@@ -577,6 +617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remino dışa aktarmayı hazırlayamadı. Cihazınızın depolama alanını kontrol edip tekrar deneyin."
+          }
+        }
+      }
+    },
+    "Remino couldn’t read this image. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remino bu görseli okuyamadı. Tekrar deneyin."
           }
         }
       }
@@ -897,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu işlem kaydedilen görseli ve ayrıntılarını Remino’dan kaldırır."
+          }
+        }
+      }
+    },
+    "This replaces the current text, including any corrections you made.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem, yaptığınız düzeltmeler dahil mevcut metnin yerini alır."
           }
         }
       }

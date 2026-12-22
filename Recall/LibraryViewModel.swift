@@ -61,6 +61,30 @@ final class LibraryViewModel {
         }
     }
 
+    /// The memory whose text is being read again, if any.
+    private(set) var recognizingID: UUID?
+
+    /// Reads the saved image's text again, so older memories get the current recognition.
+    /// Only the text changes; the title, collection, and tags may have been edited by hand.
+    func recognizeTextAgain(for memory: Memory, in context: ModelContext) async {
+        guard recognizingID == nil else { return }
+        recognizingID = memory.id
+        defer { recognizingID = nil }
+        do {
+            guard let data = await MemoryFiles.imageData(for: memory.id, in: context.container) else {
+                throw CaptureError.unreadableImage
+            }
+            let text = try await analyzer.recognizeText(in: data)
+            if commit(in: context, changes: { memory.extractedText = text }), text.isEmpty {
+                errorMessage = String(localized: "No text was found in this image.")
+            }
+        } catch is CancellationError {
+            return
+        } catch {
+            errorMessage = String(localized: "Remino couldn’t read this image. Try again.")
+        }
+    }
+
     func toggleFavorite(_ memory: Memory, in context: ModelContext) {
         commit(in: context) { memory.isFavorite.toggle() }
     }
